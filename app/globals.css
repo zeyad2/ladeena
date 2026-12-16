@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "@fontsource/tajawal/arabic-400.css";
+@import "@fontsource/tajawal/arabic-700.css";
+
+@theme static {
+  --color-peachy-pink: #f6a5a2;
+  --color-blush: #fdcac6;
+  --color-petal: #fde3e2;
+  --color-apricot: #f9b294;
+  --color-clay: #9d4823;
+  --color-cream: #efeedc;
+  --color-sage: #cdd1ae;
+  --color-sky: #d2e5f6;
+  --color-lilac: #ddd9ea;
+  --color-ink: #11121d;
+  --color-muted: #969696;
+  --color-body: #46464d;
+  --color-line: #dbc1bc;
+  --color-powder: #fff6f5;
+  --radius-pill: 999px;
+  --shadow-button: 0 1px 1px #0000000d;
+}
+
+@theme inline {
+  --font-sans: var(--satoshi), Arial, sans-serif;
+  --font-arabic: Tajawal, var(--satoshi), sans-serif;
+}
+
+@theme static {
+  --text-h1: 1.75rem;
+  --text-h2: 1.5rem;
+  --text-h3: 1.25rem;
+  --text-h4: 1.125rem;
+  --text-t1: 1rem;
+  --text-t2: .875rem;
+  --text-t3: .75rem;
+  --text-t4: .75rem;
+}
+
+:root {
+  --gutter: 1.5rem;
+  --banner: 2.5rem;
+  --nav-inset: .75rem;
+  --nav-height: 3.75rem;
+  --section-radius: 2rem;
+  --screen: calc(100svh - var(--banner));
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --text-h1: clamp(2.25rem, min(3.62vw, 6.5svh), 3.25rem);
+    --text-h2: 3rem;
+    --text-h3: 2.25rem;
+    --text-h4: 2rem;
+    --text-t1: 1.5rem;
+    --text-t2: 1.25rem;
+    --text-t3: 1.125rem;
+    --text-t4: 1rem;
+    --gutter: clamp(2rem, 5.56vw, 6rem);
+    --banner: 3.125rem;
+    --nav-inset: 1rem;
+    --section-radius: 3.125rem;
+  }
+}
+@media (min-width: 70rem) {
+  :root { --nav-height: clamp(4rem, 9.6svh, 4.82rem); }
+}
+@media (max-height: 30rem) {
+  :root { --nav-height: 2.875rem; --nav-inset: .375rem; --banner: 1.875rem; }
+}
+@layer base {
+  body { font-family: var(--satoshi), Arial, sans-serif; line-height: normal; }
+  html[dir=rtl] body { font-family: Tajawal, var(--satoshi), sans-serif; }
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  body:has(dialog[open]) { overflow: hidden; }
+  ::selection { background: var(--color-blush); color: var(--color-ink); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

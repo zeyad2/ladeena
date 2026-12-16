@@ -1,0 +1,31 @@
+.banner {
+  background: black;
+  color: white;
+  height: var(--banner);
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: ticker 65s linear infinite;
+}
+.track span { display: flex; align-items: center; white-space: nowrap; }
+.track span::after {
+  content: '';
+  background: url('/dot-mobile.svg') center / contain no-repeat;
+  width: 10px;
+  height: 10px;
+  margin-inline: .5rem;
+}
+.banner:hover .track { animation-play-state: paused; }
+.track:dir(rtl) { animation-name: ticker-rtl; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@keyframes ticker-rtl { to { transform: translateX(50%); } }
+@media (min-width: 48rem) {
+  .banner { font-size: 1rem; }
+  .track span::after { margin-inline: 1.25rem; background-image: url('/dot.svg'); }
+}

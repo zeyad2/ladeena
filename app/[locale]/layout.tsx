@@ -1,0 +1,39 @@
+import type { Metadata } from "next";
+import localFont from "next/font/local";
+import { notFound } from "next/navigation";
+import { FooterSection } from "@/components/sections/FooterSection";
+import { OfferBanner } from "@/components/navigation/OfferBanner";
+import "../globals.css";
+
+const satoshi = localFont({
+  src: [
+    { path: "../fonts/satoshi-400.woff2", weight: "400" },
+    { path: "../fonts/satoshi-500.woff2", weight: "500" },
+    { path: "../fonts/satoshi-700.woff2", weight: "700" },
+  ],
+  variable: "--satoshi",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Ladeena | House of Beauty",
+  description: "Discover Ladeena body care, skincare, perfumes and gifts.",
+};
+
+export function generateStaticParams() {
+  return [{ locale: "en" }, { locale: "ar" }];
+}
+
+export default async function Layout({ children, params }: LayoutProps<"/[locale]">) {
+  const { locale } = await params;
+  if (locale !== "en" && locale !== "ar") notFound();
+  return (
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={satoshi.variable}>
+      <body>
+        <OfferBanner locale={locale} />
+        {children}
+        <FooterSection locale={locale} />
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,73 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: min(52.5vw, var(--screen));
+  padding-block: var(--nav-inset) min(3.9vw, 7svh);
+  color: white;
+}
+.photo {
+  direction: ltr;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: 0 0 var(--section-radius) var(--section-radius);
+  background: #67483e;
+}
+.photo img {
+  width: 179.63%;
+  max-width: none;
+  height: 114.02%;
+  object-fit: cover;
+  object-position: left top;
+}
+.photo::after { content: ""; position: absolute; inset: 0; background: #0000004d; }
+.copy {
+  margin-block-start: auto;
+  padding-block-start: min(3rem, 4svh);
+  margin-inline: calc(var(--gutter) + var(--nav-inset));
+  font-size: var(--text-t3);
+}
+.copy h1 { font-size: var(--text-h1); }
+.copy p { margin-top: min(1.5rem, 3svh); max-width: 32.25rem; }
+.actions {
+  margin-top: min(4rem, 8svh);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.offers { display: flex; gap: .45rem; padding: 1.16rem 2rem; align-items: center; }
+.offers img { rotate: -45deg; transition: translate .2s; }
+.offers:dir(rtl) img { rotate: -135deg; scale: 1 -1; }
+.offers:hover img { translate: 2px -2px; }
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .hero { min-height: min(202.56vw, var(--screen)); }
+  .photo img { width: 623.84%; height: 100%; margin-left: -172.39%; object-position: 32.9% center; }
+}
+@media (max-width: 767px) {
+  .hero { padding-bottom: min(2.125rem, 4.1svh); }
+  .copy { margin-inline: 7.6vw; font-size: var(--text-t2); }
+  .copy h1 { font-size: 2rem; }
+  .copy p { max-width: max(17.32rem, 57vw); margin-top: .75rem; line-height: 1.36; }
+  .copy:dir(rtl) h1 { font-size: 1.75rem; font-weight: 700; }
+  .actions { margin-top: 2rem; gap: .5rem; }
+  .offers { padding: 1.1rem min(2rem, 6vw); }
+  .offers img { width: 18px; }
+}
+@media (max-height: 35rem) {
+  .hero { min-height: var(--screen); padding-bottom: .65rem; }
+  .copy { padding-top: .5rem; font-size: .875rem; margin-inline: 5vw; }
+  .copy h1 { font-size: 1.75rem; }
+  .copy p { max-width: 36rem; margin-top: .5rem; }
+  .actions { margin-top: .75rem; }
+  .offers { padding-block: .5rem; }
+}
+@media (max-height: 25rem) and (orientation: landscape) {
+  .copy br { display: none; }
+  .copy strong { margin-inline-end: .25em; }
+  .copy h1 { font-size: 1.5rem; }
+  .actions { margin-top: .5rem; }
+}
