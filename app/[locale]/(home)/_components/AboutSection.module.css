@@ -1,0 +1,17 @@
+.about { display: flex; flex-direction: column; gap: 1.5rem; }
+.copy { display: flex; flex-direction: column; gap: 1.75rem; }
+.copy > a { align-self: end; }
+.photo {
+  position: relative;
+  height: min(33.75rem, 100svh - 3rem);
+  overflow: hidden;
+  border-radius: 2.25rem;
+  background: #d9d9d9;
+}
+.photo img { object-fit: cover; object-position: 50% 61%; }
+@media (min-width: 768px) {
+  .about { flex-direction: row; gap: 3rem; }
+  .about > * { flex: 1 1 0; min-width: 0; }
+  .copy { justify-content: space-between; }
+  .photo { height: clamp(20rem, 100svh - 2 * var(--block), 33.75rem); }
+}

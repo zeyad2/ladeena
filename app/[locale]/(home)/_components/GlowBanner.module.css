@@ -1,0 +1,27 @@
+.banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: min(31.4375rem, 100svh - 3rem);
+  padding: 1.5rem 1rem 2.125rem;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: #d9d9d9;
+  color: white;
+  text-align: center;
+}
+.banner img { z-index: -2; object-fit: cover; object-position: 50% 50%; }
+.banner h2 { margin-block: auto; font-size: 2.25rem; font-weight: 400; line-height: normal; text-shadow: 0 2px 18px #0003; }
+@media (min-width: 768px) {
+  .banner {
+    height: clamp(20rem, 100svh - 2 * var(--block), 37.5rem);
+    padding-bottom: 2rem;
+    border-radius: 3.5rem;
+  }
+  .banner img { object-position: 50% 75%; }
+  .banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #0003; }
+  .banner h2 { font-size: clamp(2.5rem, 4.45vw, 4rem); }
+  .banner:lang(ar) br { display: none; }
+}

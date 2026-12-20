@@ -1,0 +1,14 @@
+.list { display: flex; align-items: center; list-style: none; }
+.list li { position: relative; overflow: hidden; border-radius: .5rem; flex-shrink: 0; }
+.list img { width: 100%; max-width: none; }
+.list li:not(.tabby) img { position: absolute; left: 0; }
+.tamara { width: 19%; aspect-ratio: 80.91/26; }
+.tamara img { height: 233.21%; top: -66.42%; }
+.tabby { width: 14.9%; }
+.mada { width: 14.6%; aspect-ratio: 62.15/26; }
+.mada img { height: 239.04%; top: -71.66%; }
+.apple-pay { width: 12.9%; aspect-ratio: 55/26; }
+.list .apple-pay img { width: 78.57%; height: 163.69%; top: -30.95%; left: 11.09%; }
+.visa, .mastercard { width: 9.9%; aspect-ratio: 42.178/26; }
+.list .visa img { width: 222.53%; height: 218.28%; top: -60.67%; left: -7.93%; }
+.mastercard img { height: 100%; object-fit: cover; }

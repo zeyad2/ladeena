@@ -1,0 +1,18 @@
+.gifts { gap: 7px; scroll-snap-type: x mandatory; }
+.gifts li { width: min(21.4375rem, 100% - 2 * var(--gutter)); height: 25rem; scroll-snap-align: center; }
+.gifts a { position: relative; isolation: isolate; display: block; height: 100%; overflow: hidden; color: white; }
+.gifts a::after { content: ""; position: absolute; inset: 0; z-index: -1; background: #0003; transition: background .3s ease-out; }
+.gifts a > img:first-child { z-index: -2; object-fit: cover; transition: scale .3s ease-out; }
+.gifts span { position: absolute; inset-inline-start: 1.25rem; bottom: 1rem; font-size: 1.5rem; font-weight: 700; line-height: normal; }
+.arrow { position: absolute; top: .75rem; inset-inline-end: .75rem; width: 2.25rem; rotate: 45deg; transition: rotate .3s ease-out; }
+.arrow:dir(rtl) { rotate: -45deg; }
+.gifts a:is(:hover, :focus-visible)::after { background: #00000080; }
+.gifts a:is(:hover, :focus-visible) > img:first-child { scale: 1.14; }
+.gifts a:is(:hover, :focus-visible) .arrow { rotate: 60deg; }
+.gifts a:is(:hover, :focus-visible) .arrow:dir(rtl) { rotate: -60deg; }
+@media (min-width: 768px) {
+  .gifts { gap: 1rem; overflow: visible; }
+  .gifts li { flex: 1 1 0; width: auto; height: clamp(16rem, min(37.5vw, 100svh - 2 * var(--block) - 17rem), 33.75rem); }
+  .gifts span { inset-inline-start: 2.25rem; bottom: 1.6rem; font-size: clamp(1.75rem, 2.5vw, 2.25rem); }
+  .arrow { top: .7rem; inset-inline-end: .7rem; width: 3.5rem; }
+}

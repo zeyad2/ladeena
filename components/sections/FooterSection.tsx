@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { contact, mapUrl, menus, site, stores, type Destination, type Localized } from "@/components/site";
+import { Payments } from "@/components/ui/Payments";
 import { Newsletter } from "./Newsletter";
 import styles from "./FooterSection.module.css";
 
@@ -9,24 +10,6 @@ const socialLinks = [
   ["Instagram", process.env.NEXT_PUBLIC_INSTAGRAM_URL, 30],
   ["TikTok", process.env.NEXT_PUBLIC_TIKTOK_URL, 30],
 ] as const;
-
-function Payments() {
-  return <ul className={styles.payments} aria-label="Payment methods">
-    {["Tamara", "Tabby", "Mada", "Apple Pay", "Visa", "Mastercard"].map(name => {
-      const key = name.toLowerCase().replace(" ", "-");
-      return (
-        <li key={name} className={styles[key]}>
-          {key === "tabby" ?
-            <picture>
-              <source media="(max-width: 767px)" srcSet="/tabby-mobile.svg" />
-              <Image src="/tabby.svg" width={63} height={26} alt={name} />
-            </picture> :
-            <Image src={`/${key}.png`} alt={name} width={180} height={100} />}
-        </li>
-      );
-    })}
-  </ul>;
-}
 
 function Directory({ locale }: Localized) {
   const { label, href, ar } = site(locale);
@@ -78,7 +61,7 @@ export function FooterSection({ locale }: Localized) {
             <p>© 2026 Ladeena House of Beauty. All rights reserved.<br />Handcrafted with reverence.</p>
             <small>Powered by MKYCOMM.</small>
           </div>
-          <Payments />
+          <Payments className={styles.payments} />
           <div className={styles.social}>
             {socialLinks.map(([name, url, size]) => {
               const icon = <Image src={`/${name.toLowerCase()}.svg`} width={size} height={size} alt={name} />;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { FooterSection } from "@/components/sections/FooterSection";
+import { ChatButton } from "@/components/navigation/ChatButton";
 import { OfferBanner } from "@/components/navigation/OfferBanner";
 import "../globals.css";
 
@@ -33,6 +34,7 @@ export default async function Layout({ children, params }: LayoutProps<"/[locale
         <OfferBanner locale={locale} />
         {children}
         <FooterSection locale={locale} />
+        <ChatButton locale={locale} />
       </body>
     </html>
   );

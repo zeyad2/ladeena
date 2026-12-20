@@ -1,0 +1,108 @@
+"use client";
+
+import Image from "next/image";
+import { useId, useState } from "react";
+import type { Localized } from "@/components/site";
+import { ProductCard } from "@/components/ui/ProductCard";
+import { initialFilter, shopCopy, shopTiles, type ShopKind } from "./shopContent";
+import styles from "./ShopResults.module.css";
+
+const cards = {
+  product: [
+    ["sale", true], ["best", false], ["best", false], ["best", false],
+    ["best", false], ["sale", false], ["best", false], ["sale", true],
+    ["best", false], ["best", false], ["best", false], ["best", false],
+  ],
+  scent: [
+    ["sale", true], ["best", false], ["best", false], ["best", false],
+    ["best", false], ["sale", true], ["best", false], ["sale", true],
+    ["best", false], ["best", false], ["best", false], ["best", false],
+  ],
+} as const;
+
+type FilterKey = "availability" | "scent" | "product" | "price";
+
+export function ShopResults({ locale, kind }: Localized & { kind: ShopKind }) {
+  const copy = shopCopy(locale);
+  const panel = useId();
+  const [open, setOpen] = useState(false);
+  const [list, setList] = useState(false);
+  const [chosen, setChosen] = useState<Partial<Record<FilterKey, number>>>(initialFilter[kind]);
+  const keys: FilterKey[] = ["availability", kind === "product" ? "scent" : "product", "price"];
+  const options: Record<FilterKey, string[]> = {
+    ...copy.options,
+    product: shopTiles("product", locale).map(tile => tile.label),
+  };
+  const active = keys.flatMap(key => chosen[key] === undefined ? [] : [{ key, text: options[key][chosen[key]] }]);
+
+  function choose(key: FilterKey, value: string) {
+    setChosen(current => {
+      const next = { ...current };
+      if (value === "") delete next[key];
+      else next[key] = Number(value);
+      return next;
+    });
+  }
+
+  return (
+    <section className={styles.results} aria-label={copy.results}>
+      <div className={styles.bar}>
+        <div className={styles.inner}>
+          <div className={styles.row}>
+            <button type="button" className={`${styles.pill} ${styles.filters}`} aria-expanded={open}
+              aria-controls={panel} aria-label={copy.filters} onClick={() => setOpen(value => !value)}>
+              <Image src="/shop/filter.svg" width={13.5} height={13.5} alt="" />
+              <span className={styles.name}>{copy.filters}</span>
+              {active.length > 0 && <span className={styles.badge}>{active.length}</span>}
+            </button>
+            <div id={panel} className={styles.panel} data-open={open}>
+              {keys.map(key => (
+                <label key={key} className={styles.pill}>
+                  {copy.filter[key]}
+                  <Image src="/shop/chevron-small.svg" width={7} height={4.317} alt="" />
+                  <select aria-label={copy.filter[key]} value={chosen[key]?.toString() ?? ""}
+                    onChange={event => choose(key, event.target.value)}>
+                    <option value="">{copy.filter[key]}</option>
+                    {options[key].map((option, i) => <option key={option} value={i}>{option}</option>)}
+                  </select>
+                </label>
+              ))}
+              <label className={styles.sort}>
+                <span>{copy.sort}</span>
+                <select defaultValue="0">
+                  {copy.sortOptions.map((option, i) => <option key={option} value={i}>{option}</option>)}
+                </select>
+              </label>
+            </div>
+            <div className={styles.views} role="group" aria-label={copy.view}>
+              <button type="button" aria-label={copy.list} aria-pressed={list} onClick={() => setList(true)}>
+                <Image src="/shop/view-list.svg" width={25.4813} height={22.5} alt="" />
+              </button>
+              <button type="button" aria-label={copy.grid} aria-pressed={!list} onClick={() => setList(false)}>
+                <Image src="/shop/view-grid.svg" width={25.5} height={25.5} alt="" />
+              </button>
+            </div>
+          </div>
+          {active.length > 0 &&
+            <ul className={styles.active} aria-label={copy.active}>
+              <li className={styles.label}>{copy.active}</li>
+              {active.map(({ key, text }) => (
+                <li key={key} className={styles.chip}>
+                  {text}
+                  <button type="button" aria-label={`${copy.remove}: ${text}`} onClick={() => choose(key, "")}>
+                    <Image src="/shop/chip-close.svg" width={7} height={11} alt="" />
+                  </button>
+                </li>
+              ))}
+              <li><button type="button" className={styles.clear} onClick={() => setChosen({})}>{copy.clear}</button></li>
+            </ul>}
+        </div>
+      </div>
+      <ul className={`${styles.inner} ${styles.grid}`} data-view={list ? "list" : "grid"}>
+        {cards[kind].map(([tag, sizes], i) => (
+          <li key={i}><ProductCard locale={locale} tag={tag} sizes={sizes} /></li>
+        ))}
+      </ul>
+    </section>
+  );
+}

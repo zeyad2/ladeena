@@ -1,0 +1,25 @@
+.rail { --h: 28.875rem; --drop: 1.625rem; gap: 1rem; padding-bottom: var(--drop); }
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: .5rem;
+  width: max(15rem, var(--h) * .5628);
+  height: var(--h);
+  padding: .625rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #eee2d7;
+  color: white;
+}
+.card:nth-child(even) { margin-top: var(--drop); margin-bottom: calc(-1 * var(--drop)); }
+.card img { z-index: -1; object-fit: cover; transition: scale .6s ease; }
+.card:hover img { scale: 1.04; }
+.card h3 { font-size: 1.125rem; font-weight: 700; line-height: normal; text-shadow: 0 1px 6px #0003; }
+@media (min-width: 768px) {
+  .rail { --h: clamp(10rem, (100svh - 2 * var(--block) - 10.5rem) / 1.071, 42.25rem); --drop: calc(var(--h) * .071); gap: 1.5rem; }
+  .card { border-radius: 1.5rem; padding: 1rem; }
+  .card h3 { font-size: 1.5rem; }
+}

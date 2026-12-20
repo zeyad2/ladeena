@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { featured, menuOrder, menus, site, type Localized, type Menu } from "@/components/site";
 import { NavigationDialog, type Panel } from "./NavigationDialog";
@@ -10,7 +10,7 @@ import styles from "./Navbar.module.css";
 
 export function Navbar({ locale, overlay = false }: Localized & { overlay?: boolean }) {
   const { ar, label, href, home } = site(locale);
-  const { slug } = useParams<{ slug?: string }>();
+  const rest = usePathname().replace(/^\/(en|ar)(?=\/|$)/, "");
   const [active, setActive] = useState<Menu | null>(null);
   const [panel, setPanel] = useState<Panel | null>(null);
   const nav = useRef<HTMLElement>(null);
@@ -77,7 +77,7 @@ export function Navbar({ locale, overlay = false }: Localized & { overlay?: bool
           ))}
         </div>
         <div className={styles.actions}>
-          <Link className={styles.language} href={slug ? `/${other}/${slug}` : site(other).home}
+          <Link className={styles.language} href={rest && rest !== "/" ? `/${other}${rest}` : site(other).home}
             hrefLang={other} aria-label={ar ? "English" : "العربية"} dir="ltr">
             <picture>
               <source media="(width < 70rem)" srcSet={`/globe-mobile${suffix}.svg`} />

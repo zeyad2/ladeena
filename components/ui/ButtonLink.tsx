@@ -1,6 +1,11 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-export function ButtonLink({ className = "", ...props }: ComponentProps<typeof Link>) {
-  return <Link className={`inline-flex items-center justify-center rounded-pill bg-peachy-pink px-6 py-3 text-white shadow-button transition-colors hover:bg-ink ${className}`} {...props} />;
+const tones = {
+  pink: "bg-peachy-pink px-6 py-3 hover:bg-ink",
+  dark: "bg-black px-6 py-3 text-t2 hover:bg-[#353535] md:text-t3",
+};
+
+export function ButtonLink({ className = "", tone = "pink", ...props }: ComponentProps<typeof Link> & { tone?: keyof typeof tones }) {
+  return <Link className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-pill text-white shadow-button transition-colors ${tones[tone]} ${className}`} {...props} />;
 }

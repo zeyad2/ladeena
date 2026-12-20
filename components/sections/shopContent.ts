@@ -1,0 +1,112 @@
+import type { StaticImageData } from "next/image";
+import bodyButter from "@/public/shop/body-butter.jpg";
+import bodyCream from "@/public/shop/body-cream.jpg";
+import bodyLotion from "@/public/shop/body-lotion.jpg";
+import bodyOil from "@/public/shop/body-oil.jpg";
+import bodySoap from "@/public/shop/body-soap.jpg";
+import hairPerfume from "@/public/shop/hair-perfume.jpg";
+import handCream from "@/public/shop/hand-cream.jpg";
+import homeLinen from "@/public/shop/home-linen.jpg";
+import khamriya from "@/public/shop/khamriya.jpg";
+import mist from "@/public/shop/mist.jpg";
+import musk from "@/public/shop/musk.jpg";
+import perfume from "@/public/shop/perfume.jpg";
+import scentClassic from "@/public/shop/scent-classic.jpg";
+import scentFloralFruity from "@/public/shop/scent-floral-fruity.png";
+import scentFresh from "@/public/shop/scent-fresh.jpg";
+import scentOriental from "@/public/shop/scent-oriental.jpg";
+import scentPowdery from "@/public/shop/scent-powdery.jpg";
+import scentSweet from "@/public/shop/scent-sweet.jpg";
+import scrub from "@/public/shop/scrub.png";
+import tanOil from "@/public/shop/tan-oil.jpg";
+import type { Destination, Locale } from "@/components/site";
+
+export type ShopKind = "product" | "scent";
+
+export type Tile = {
+  id: string;
+  label: string;
+  image: StaticImageData;
+  to: Destination;
+  dim?: boolean;
+  notched?: boolean;
+};
+
+const products = [
+  ["mist", ["Mist", "بخاخ"], mist, "perfumes"],
+  ["perfume", ["Perfume", "عطر"], perfume, "perfumes"],
+  ["body-cream", ["Body Cream", "كريم للجسم"], bodyCream, "body-care"],
+  ["home-linen", ["Home & Linen Spray", "بخاخ المنزل والمفروشات"], homeLinen, "perfumes", true],
+  ["hair-perfume", ["Hair Perfume", "عطر للشعر"], hairPerfume, "perfumes", true],
+  ["body-oil", ["Body Oil", "زيت للجسم"], bodyOil, "body-care"],
+  ["musk", ["Musk", "مسك"], musk, "perfumes", true],
+  ["scrub", ["Scrub", "مقشر"], scrub, "body-care", false, true],
+  ["hand-cream", ["Hand Cream", "كريم لليد"], handCream, "body-care", true],
+  ["khamriya", ["Khamriya", "خمر"], khamriya, "perfumes"],
+  ["tan-oil", ["Tan Oil", "زيت التان"], tanOil, "body-care"],
+  ["body-lotion", ["Body Lotion", "لوشن للجسم"], bodyLotion, "body-care", true],
+  ["body-soap", ["Body Soap", "صابون للجسم"], bodySoap, "body-care"],
+  ["body-butter", ["Body Butter", "زبدة الجسم"], bodyButter, "body-care", true],
+] as const;
+
+const scents = [
+  ["classic", scentClassic, true],
+  ["floral", scentFloralFruity, false, true],
+  ["powdery", scentPowdery, true],
+  ["sweet", scentSweet, true],
+  ["oriental", scentOriental, true],
+  ["fresh", scentFresh, true],
+] as const;
+
+const scentNames = {
+  classic: ["Classic\nFloral", "الزهور\nالكلاسيكية"],
+  floral: ["Floral\n& Fruity", "زهري\nوفاكهي"],
+  powdery: ["Powdery\n& Clean", "بودرة\nونظيفة"],
+  sweet: ["Sweet &\nWarm", "حلو\nودافئ"],
+  oriental: ["Oriental &\nOud", "شرقي\nو عود"],
+  fresh: ["Fresh &\nSummery", "منعش\nوصيفي"],
+} as const;
+
+export function shopTiles(kind: ShopKind, locale: Locale): Tile[] {
+  const i = locale === "ar" ? 1 : 0;
+  if (kind === "product") {
+    return products.map(([id, names, image, to, dim, notched]) =>
+      ({ id, label: names[i], image, to, dim, notched }));
+  }
+  return scents.map(([id, image, dim, notched]) =>
+    ({ id, label: scentNames[id][i], image, to: id, dim, notched }));
+}
+
+const en = {
+  home: "Home Page", crumbs: "Breadcrumb", categories: "Categories", lead: "Shop", by: "By",
+  rest: { product: "Product", scent: "Scent" },
+  tiles: { product: "Shop by product", scent: "Shop by scent" },
+  results: "Products", filters: "Filters", sort: "Sort:", active: "Active:", clear: "Clear all",
+  remove: "Remove filter", view: "View", grid: "Grid view", list: "List view",
+  filter: { availability: "Availability", scent: "Scent", product: "Product", price: "Price range" },
+  options: {
+    availability: ["In stock", "Out of stock"],
+    scent: ["Vanilla", "Rose", "Jasmine", "Peach", "Oud", "Musk"],
+    price: ["Under 100 SAR", "100 - 200 SAR", "Over 200 SAR"],
+  },
+  sortOptions: ["Best Sellers", "Newest", "Price: low to high", "Price: high to low"],
+};
+
+const ar: typeof en = {
+  home: "الصفحة الرئيسية", crumbs: "مسار التنقل", categories: "الفئات", lead: "تسوق", by: "عبر",
+  rest: { product: "المنتج", scent: "الرائحة" },
+  tiles: { product: "تسوق حسب المنتج", scent: "تسوق حسب الرائحة" },
+  results: "المنتجات", filters: "الفلاتر", sort: "ترتيب:", active: "نشيط:", clear: "مسح الكل",
+  remove: "إزالة الفلتر", view: "العرض", grid: "عرض الشبكة", list: "عرض القائمة",
+  filter: { availability: "التوافر", scent: "رائحة", product: "المنتج", price: "نطاق السعر" },
+  options: {
+    availability: ["متوفر", "غير متوفر"],
+    scent: ["فانيليا", "ورد", "ياسمين", "خوخ", "عود", "مسك"],
+    price: ["أقل من 100 SAR", "100 - 200 SAR", "أكثر من 200 SAR"],
+  },
+  sortOptions: ["الأكثر مبيعاً", "الأحدث", "السعر: من الأقل للأعلى", "السعر: من الأعلى للأقل"],
+};
+
+export const shopCopy = (locale: Locale) => (locale === "ar" ? ar : en);
+
+export const initialFilter = { product: { scent: 0 }, scent: { product: 8 } } as const;

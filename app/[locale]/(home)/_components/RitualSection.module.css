@@ -1,0 +1,24 @@
+.steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.25rem;
+}
+.steps li {
+  position: relative;
+  height: 17.5rem;
+  overflow: hidden;
+  border-radius: .75rem;
+  background: #eee2d7;
+}
+.steps li:nth-child(even) { translate: 0 1.625rem; }
+/* Each card crops one quadrant of the 2x2 video, using Figma's crop values. */
+.art { position: absolute; width: 205.49%; height: 239.83%; max-width: none; left: -2.77%; top: -17.08%; }
+.steps li[data-step="1"] .art { left: -105.52%; }
+.steps li[data-step="2"] .art { left: -2.74%; top: -119.99%; }
+.steps li[data-step="3"] .art { left: -102.73%; top: -119.99%; }
+@media (min-width: 768px) {
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin-top: 3rem; padding-top: 2.25rem; }
+  .steps li { height: clamp(18rem, 32vw, 28.75rem); border-radius: 1.5rem; }
+  .steps li:nth-child(even) { translate: 0 -2.25rem; }
+}

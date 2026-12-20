@@ -1,0 +1,94 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  width: 100%;
+  text-align: center;
+  color: black;
+  line-height: normal;
+}
+.media {
+  position: relative;
+  width: 100%;
+  height: 8.9375rem;
+  margin-bottom: .25rem;
+  overflow: hidden;
+  border-radius: .625rem;
+  background: white;
+}
+.art { position: absolute; width: 139.36%; height: 128.94%; max-width: none; left: -19.4%; top: -14.66%; }
+.tag {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 4px 8px;
+  border-radius: 3.625rem;
+  backdrop-filter: blur(2px);
+  font: .75rem Arial, sans-serif;
+}
+.heart {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: white;
+  filter: drop-shadow(2px 4px 4px #0000001a);
+  transition: scale .2s;
+}
+.heart:hover { scale: 1.08; }
+.heart[aria-pressed=true] img { filter: invert(66%) sepia(30%) saturate(900%) hue-rotate(310deg); }
+.heart[aria-pressed=true] { background: var(--color-petal); }
+.card h3 { font-size: .875rem; font-weight: 700; }
+.suffix { font-weight: 700; }
+.note { color: #0009; font-size: .75rem; }
+.size {
+  position: relative;
+  width: 100%;
+  margin-top: .5rem;
+  font-size: .75rem;
+}
+.size span { position: absolute; top: -.5rem; inset-inline-start: .8rem; padding-inline: 2px; background: white; line-height: 1; }
+.size select {
+  width: 100%;
+  height: 2.8rem;
+  padding-inline: .75rem 2rem;
+  border: 1px solid #aaa;
+  border-radius: 1.625rem;
+  background: white url(/home/chevron.svg) no-repeat right .9rem center / .7rem;
+  color: var(--color-body);
+  font-size: .875rem;
+  appearance: none;
+}
+.size select:dir(rtl) { background-position: left .9rem center; }
+.single { display: flex; flex-direction: column; gap: 4px; font-size: .75rem; color: #0009; }
+.single span { color: black; }
+.price { direction: ltr; display: flex; align-items: center; gap: .75rem; margin-bottom: .5rem; color: #1f1b1a; font-size: .875rem; }
+.price s { color: var(--color-muted); font-size: .75rem; }
+.add {
+  width: 100%;
+  margin-top: auto;
+  padding: .75rem 1rem;
+  border-radius: var(--radius-pill);
+  background: black;
+  color: white;
+  font-size: .875rem;
+  box-shadow: var(--shadow-button);
+  transition: background .2s;
+}
+.add:hover { background: #353535; }
+@media (min-width: 768px) {
+  .media { height: 15.875rem; border-radius: 1rem; margin-bottom: .5rem; }
+  .card h3 { font-size: 1.25rem; }
+  .note { font-size: 1rem; }
+  .size { width: 14.875rem; }
+  .single { width: 14.875rem; font-size: .75rem; }
+  .price { font-size: 1.125rem; }
+  .price s { font-size: .875rem; }
+  .add { font-size: 1.125rem; }
+  .suffix { display: none; }
+}

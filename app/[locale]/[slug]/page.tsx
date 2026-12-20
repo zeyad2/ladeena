@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/navigation/Navbar";
+import { ShopCatalog } from "@/components/sections/ShopCatalog";
 import { contact, labels, menus, site, type Destination } from "@/components/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 
@@ -11,6 +12,7 @@ function isPage(value: string): value is Destination {
 export default async function DestinationPage({ params }: PageProps<"/[locale]/[slug]">) {
   const { slug, locale } = await params;
   if ((locale !== "ar" && locale !== "en") || !isPage(slug)) notFound();
+  if (slug === "shop" || slug === "scents") return <ShopCatalog locale={locale} kind={slug === "shop" ? "product" : "scent"} />;
   const { home, label, href, ar } = site(locale);
   const related = Object.entries(menus).find(([id, items]) => id === slug || items.some(item => item === slug));
   return (
