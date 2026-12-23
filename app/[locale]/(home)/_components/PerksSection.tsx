@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Localized } from "@/components/site";
 import { homeCopy } from "./content";
-import home from "./home.module.css";
+import home from "@/components/sections/blocks.module.css";
 import styles from "./PerksSection.module.css";
 
 const icons = ["shipping", "gift", "installments", "secure"];

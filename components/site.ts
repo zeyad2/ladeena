@@ -25,12 +25,14 @@ export const labels = {
   bride: ["Bride", "للعروس"],
   sensitive: ["Sensitive skin", "للبشرة الحساسة"],
   eid: ["Eid Gathering", "تجمعات العيد"],
-  blogs: ["Blogs", "الاخبار"],
+  blogs: ["Blogs", "الأخبار"],
   story: ["Our Story", "قصتنا"],
-  shipping: ["Shipping & Return policy", "سياسة الشحن والإرجاع"],
-  privacy: ["Private Policy", "سياسة الخصوصية"],
+  shipping: ["Shipping & Return Policy", "سياسة الشحن والإرجاع"],
+  privacy: ["Privacy Policy", "سياسة الخصوصية"],
   faqs: ["FAQs", "الأسئلة الشائعة"],
   contact: ["Contact us", "اتصل بنا"],
+  "store-location": ["Store location", "موقع المتجر"],
+  "scent-quiz": ["Scent Quiz", "اختبار العطر"],
   "sign-in": ["Sign in", "تسجيل الدخول"],
   register: ["New Account", "حساب جديد"],
   bag: ["Shopping bag", "حقيبة التسوق"],
@@ -39,7 +41,7 @@ export const labels = {
 export type Destination = keyof typeof labels;
 export const menus = {
   shop: ["shop", "body-care", "perfumes", "sets"],
-  scents: ["floral", "classic", "powdery", "sweet", "oriental", "fresh"],
+  scents: ["floral", "classic", "powdery", "sweet", "oriental", "fresh", "scent-quiz"],
   gifts: ["gift-sets", "gift-cards", "corporate"],
   "your-way": ["starter", "mum", "bride", "sensitive", "eid"],
 } as const satisfies Record<string, readonly Destination[]>;
@@ -48,6 +50,8 @@ export type Menu = keyof typeof menus;
 export const menuOrder: Menu[] = ["shop", "scents", "gifts", "your-way"];
 export const drawerOrder: Menu[] = ["shop", "gifts", "scents", "your-way"];
 export const featured = ["offers", "best-seller"] as const;
+
+export const help = ["shipping", "privacy", "faqs", "contact", "store-location"] as const satisfies readonly Destination[];
 
 export const stores = [
   ["Riyadh Park", "حديقة الرياض", "Al Aqiq, Riyadh", "العقيق، الرياض"],

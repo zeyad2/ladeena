@@ -1,0 +1,38 @@
+.club { overflow: hidden; padding-top: 1.5rem; }
+.head { --text-max: 34.875rem; --sticker-y: .32em; width: min(100% - 2 * var(--gutter), 90rem); margin-inline: auto; display: flex; flex-direction: column; gap: 1rem; }
+.form {
+  position: relative;
+  display: flex;
+  padding: .28rem;
+  border: 1px solid #dbc1bc80;
+  border-radius: 1.875rem;
+  background: #ffffff52;
+  font-size: .875rem;
+}
+.form input { flex: 1; min-width: 0; padding-inline: 1.125rem; border-radius: inherit; }
+.form input::placeholder { color: var(--color-muted); }
+.form button { padding: .75rem 1.5rem; border-radius: inherit; background: black; color: white; transition: background .2s; }
+.form button:hover { background: #353535; }
+.form button:lang(ar) { font-size: 1.125rem; }
+.form p { position: absolute; top: calc(100% + .25rem); inset-inline: 1.125rem; font-size: .75rem; color: var(--color-body); }
+.club .ribbon { margin-top: 1.5rem; direction: ltr; }
+.ribbon svg { display: block; width: 174.7%; max-width: none; margin-left: -37.3%; height: auto; aspect-ratio: 1440 / 412; }
+.pink, .black { stroke-width: 53; stroke-dasharray: 1; }
+.pink { stroke: var(--color-petal); }
+.black { stroke: black; filter: drop-shadow(0 8px 10px #00000040); }
+.labels { fill: black; font-size: 24px; font-weight: 700; }
+.ribbon[data-state=waiting] :is(.pink, .black) { stroke-dashoffset: 1; }
+.ribbon[data-state=waiting] .labels { opacity: 0; }
+.ribbon[data-state=playing] .pink { transition: stroke-dashoffset .6s ease-in-out; }
+.ribbon[data-state=playing] .black { transition: stroke-dashoffset .6s ease-in-out .6s; }
+.ribbon[data-state=playing] .labels { transition: opacity .3s ease-out 1.2s; }
+@media (min-width: 768px) {
+  .club { --block: clamp(2rem, 10svh - 1rem, 5rem); padding-top: var(--block); padding-bottom: clamp(.75rem, 3svh, 1.8rem); }
+  .head { flex-direction: row; align-items: end; justify-content: space-between; gap: 3rem; }
+  .form { flex: 0 1 35.3rem; }
+  .form button { width: 8.125rem; font-size: 1.125rem; }
+  .head { --sticker-y: .26em; }
+  .head:lang(ar) { --sticker-y: .36em; }
+  .club .ribbon { margin-top: min(3.5rem, 5svh); }
+  .ribbon svg { width: 100%; margin-left: 0; aspect-ratio: auto; height: max(11rem, min(28.61vw, 100svh - var(--block) - 19rem)); }
+}

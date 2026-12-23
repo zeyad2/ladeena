@@ -33,7 +33,7 @@ export function NavigationDialog({ locale, panel, close }: Localized & { panel: 
       <div className={styles.body}>
         <div className={styles.top}>
           {panel === "menu" ?
-            <Link href={home}><Image src="/drawer-logo.svg" width={117} height={20} alt="Ladeena" /></Link>
+            <Link href={home}><Image src="/logo-mobile-pink.svg" width={80.3906} height={30} alt="Ladeena" /></Link>
             : <h2>{title}</h2>}
           <button onClick={() => ref.current?.close()} aria-label={ar ? "إغلاق" : "Close"}>
             <picture>
@@ -62,7 +62,7 @@ function MobileMenu({ locale }: Localized) {
   const { ar, label, home, href } = site(locale);
   return <>
     <nav className={styles.menu}>
-      <Link href={home}>{ar ? "الرئيسية" : "Home"}</Link>
+      <Link href={home}>{ar ? "الصفحة الرئيسية" : "Home"}</Link>
       {featured.map(id => <Link key={id} href={href(id)}>{label(id)}</Link>)}
       {drawerOrder.map(id =>
         <details key={id} name="categories">

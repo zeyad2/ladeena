@@ -1,0 +1,9 @@
+.features { display: flex; flex-direction: column; align-items: center; gap: 2rem; padding: 1.5rem; list-style: none; }
+.features li { display: flex; align-items: flex-start; gap: 1rem; }
+.icon { display: grid; place-items: center; flex-shrink: 0; width: 2rem; height: 2rem; }
+.features p { color: black; font-size: 1.25rem; font-weight: 700; line-height: normal; }
+@media (min-width: 768px) {
+  .features { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 2rem 4.5rem; padding: 5rem var(--gutter); }
+  .features p { font-size: 1.5rem; }
+  .features p span { display: block; }
+}

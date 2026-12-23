@@ -1,0 +1,51 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  background: white;
+  box-shadow: 4px 5px 33px #0000001a;
+  color: black;
+  line-height: normal;
+}
+.head { display: flex; flex-direction: column; gap: .375rem; }
+.head h2 { font-size: .75rem; font-weight: 700; }
+.head p { font-size: 1.125rem; }
+.select {
+  width: 100%;
+  height: 3.375rem;
+  padding-inline: 1.125rem 3rem;
+  border: 1px solid #0000001a;
+  border-radius: 3rem;
+  background: #f7f1f1 url(/corporate/chevron.svg) no-repeat right 1.125rem center / .75rem .4625rem;
+  appearance: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.select:dir(rtl) { background-position: left 1.125rem center; }
+.store { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; font-size: 1rem; }
+.store strong { display: block; }
+.store a { padding-block: .25rem; text-decoration: underline; text-underline-offset: 3px; }
+.map { position: relative; direction: ltr; height: 16.625rem; overflow: hidden; border-radius: 1.5rem; background: #f4efe4; }
+.map > img:first-child { object-fit: cover; }
+.pin { position: absolute; left: calc(50% + var(--x)); top: var(--y); }
+.pin:nth-child(2) { --x: 22px; --y: 133px; }
+.pin:nth-child(3) { --x: -94px; --y: 84px; }
+.pin:nth-child(4) { --x: 94px; --y: 30px; }
+.pin:nth-child(5) { --x: -70px; --y: 180px; }
+.hours { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; font: .8125rem var(--accent); }
+@media (min-width: 768px) {
+  .card { padding: 2rem; }
+  .head h2 { font-size: 1rem; }
+  .head p { font-size: 1.5rem; }
+  .select { height: 5rem; padding-inline: 1.75rem 4rem; border-radius: 2.25rem; background-position: right 1.75rem center; font-size: 1.5rem; }
+  .select:dir(rtl) { background-position: left 1.75rem center; }
+  .map { border-radius: 2rem; }
+  .pin:nth-child(2) { --x: -16px; --y: 154px; }
+  .pin:nth-child(3) { --x: -263px; --y: 72px; }
+  .pin:nth-child(4) { --x: 121px; --y: 50px; }
+  .pin:nth-child(5) { --x: -123px; --y: 28px; }
+  .hours { font: inherit; font-size: 1rem; }
+}

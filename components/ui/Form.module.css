@@ -1,0 +1,82 @@
+.fields { display: grid; gap: 1.25rem; width: 100%; }
+.field { display: flex; flex-direction: column; gap: .5rem; min-width: 0; color: black; font-size: 1rem; line-height: normal; }
+.required { color: #ba1a1a; }
+.field input, .field select, .field textarea, .phone {
+  width: 100%;
+  padding: .8125rem 1rem;
+  border-radius: .5rem;
+  background: #fcf7f7;
+  color: black;
+  font-size: 1rem;
+  line-height: normal;
+}
+.field ::placeholder { color: var(--color-body); opacity: 1; }
+.field select {
+  min-height: 3rem;
+  padding-inline-end: 2.5rem;
+  background: #fcf7f7 url(/corporate/chevron.svg) no-repeat right 1rem center / .75rem .4625rem;
+  appearance: none;
+  cursor: pointer;
+}
+.field select:dir(rtl) { background-position: left 1rem center; }
+.field input[dir=ltr]:lang(ar) { text-align: right; }
+.field select:invalid { color: var(--color-body); }
+.field textarea { height: 11.375rem; padding-block: .75rem; border-radius: .75rem; resize: vertical; }
+.phone { display: flex; align-items: center; gap: 6px; padding-block: 0; }
+.field .phone select { width: auto; padding: .8125rem 18px .8125rem 0; background-color: transparent; background-position: right center; color: black; }
+.field .phone input { flex: 1; padding-inline: 0; background: none; }
+.field .phone select:dir(rtl) { padding: .8125rem 0 .8125rem 18px; background-position: left center; }
+.phone:focus-within { outline: 2px solid black; outline-offset: 2px; }
+.phone :focus-visible { outline: none; }
+.submit {
+  min-width: 7.929rem;
+  padding: .6895rem 1.576rem;
+  border-radius: 1.875rem;
+  background: black;
+  color: white;
+  font: 600 .6875rem var(--accent);
+  line-height: 1.4327;
+  box-shadow: 0 3.152px 4.728px -.788px #0000001a, 0 1.576px 3.152px -1.576px #0000001a;
+  transition: background .2s;
+}
+.submit:hover { background: #353535; }
+.thanks {
+  width: min(21.375rem, 100% - 3rem);
+  max-width: none;
+  height: 34.375rem;
+  max-height: calc(100svh - 2rem);
+  margin: auto;
+  padding: 2.5rem;
+  overflow: hidden auto;
+  border: 0;
+  border-radius: 2.25rem;
+  background: white;
+}
+.thanks[open] { display: flex; }
+.thanks::backdrop { background: #000000a6; }
+.ribbon img { position: absolute; top: 0; left: 83px; width: 942px; max-width: none; height: 550px; pointer-events: none; }
+.close { position: absolute; top: 2.5rem; inset-inline-end: 2.5rem; z-index: 1; display: grid; place-items: center; width: 2rem; height: 2rem; }
+.message {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 8.5rem;
+  text-align: center;
+  line-height: normal;
+}
+.message h2 { display: flex; flex-direction: column; color: black; font-size: 1.5rem; }
+.message p { max-width: 14.125rem; color: var(--color-body); font-size: 1rem; }
+.message a { padding: .75rem 1.5rem; border-radius: 1.875rem; background: black; color: white; font-size: 1rem; filter: drop-shadow(0 1px 1px #0000000d); transition: background .2s; }
+.message a:hover { background: #353535; }
+@media (min-width: 768px) {
+  .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .field[data-wide=true] { grid-column: 1 / -1; }
+  .submit { min-width: 0; padding: .75rem 1.5rem; font: inherit; font-size: 1.125rem; box-shadow: 0 1px 1px #0000000d; }
+  .thanks { width: min(66.8125rem, 100% - 4rem); }
+  .ribbon img { top: -53px; left: 284px; width: 1125px; height: 657px; }
+  .message h2 { font-size: 2.25rem; }
+  .message p { max-width: 36rem; font-size: 1.5rem; }
+}

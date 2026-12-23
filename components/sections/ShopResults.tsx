@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useId, useState } from "react";
-import type { Localized } from "@/components/site";
+import { site, type Localized } from "@/components/site";
 import { ProductCard } from "@/components/ui/ProductCard";
-import { initialFilter, shopCopy, shopTiles, type ShopKind } from "./shopContent";
+import { giftCards, initialFilter, shopCopy, shopTiles, type ResultsKind } from "./shopContent";
 import styles from "./ShopResults.module.css";
 
 const cards = {
@@ -18,22 +18,34 @@ const cards = {
     ["best", false], ["sale", true], ["best", false], ["sale", true],
     ["best", false], ["best", false], ["best", false], ["best", false],
   ],
+  routine: [
+    ["sale", true], ["best", false], ["best", false], ["best", false],
+    ["best", false], ["sale", true], ["best", false], ["sale", true],
+    ["best", false], ["best", false], ["best", false], ["best", false],
+  ],
 } as const;
 
 type FilterKey = "availability" | "scent" | "product" | "price";
 
-export function ShopResults({ locale, kind }: Localized & { kind: ShopKind }) {
+const filterOrder: FilterKey[] = ["availability", "scent", "product", "price"];
+const pills: Record<ResultsKind, FilterKey[]> = {
+  product: ["availability", "scent", "price"],
+  scent: ["availability", "product", "price"],
+  gift: ["availability", "price"],
+  routine: ["availability", "scent", "product", "price"],
+};
+
+export function ShopResults({ locale, kind }: Localized & { kind: ResultsKind }) {
   const copy = shopCopy(locale);
   const panel = useId();
   const [open, setOpen] = useState(false);
   const [list, setList] = useState(false);
   const [chosen, setChosen] = useState<Partial<Record<FilterKey, number>>>(initialFilter[kind]);
-  const keys: FilterKey[] = ["availability", kind === "product" ? "scent" : "product", "price"];
   const options: Record<FilterKey, string[]> = {
     ...copy.options,
     product: shopTiles("product", locale).map(tile => tile.label),
   };
-  const active = keys.flatMap(key => chosen[key] === undefined ? [] : [{ key, text: options[key][chosen[key]] }]);
+  const active = filterOrder.flatMap(key => chosen[key] === undefined ? [] : [{ key, text: options[key][chosen[key]] }]);
 
   function choose(key: FilterKey, value: string) {
     setChosen(current => {
@@ -56,7 +68,7 @@ export function ShopResults({ locale, kind }: Localized & { kind: ShopKind }) {
               {active.length > 0 && <span className={styles.badge}>{active.length}</span>}
             </button>
             <div id={panel} className={styles.panel} data-open={open}>
-              {keys.map(key => (
+              {pills[kind].map(key => (
                 <label key={key} className={styles.pill}>
                   {copy.filter[key]}
                   <Image src="/shop/chevron-small.svg" width={7} height={4.317} alt="" />
@@ -99,9 +111,16 @@ export function ShopResults({ locale, kind }: Localized & { kind: ShopKind }) {
         </div>
       </div>
       <ul className={`${styles.inner} ${styles.grid}`} data-view={list ? "list" : "grid"}>
-        {cards[kind].map(([tag, sizes], i) => (
-          <li key={i}><ProductCard locale={locale} tag={tag} sizes={sizes} /></li>
-        ))}
+        {kind === "gift" ?
+          giftCards.map(([value, image]) => (
+            <li key={value}>
+              <ProductCard locale={locale} href={`${site(locale).href("gift-cards")}/${value}`}
+                art={{ image, alt: `${copy.giftCard} ${value} SAR` }} />
+            </li>
+          )) :
+          cards[kind].map(([tag, sizes], i) => (
+            <li key={i}><ProductCard locale={locale} tag={tag} sizes={sizes} /></li>
+          ))}
       </ul>
     </section>
   );

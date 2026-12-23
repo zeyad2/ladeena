@@ -4,7 +4,7 @@ import unwrapMobile from "@/public/home/unwrap-mobile.jpg";
 import { site, type Localized } from "@/components/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { homeCopy } from "./content";
-import home from "./home.module.css";
+import home from "@/components/sections/blocks.module.css";
 import styles from "./GlowBanner.module.css";
 
 export function GlowBanner({ locale }: Localized) {
@@ -13,14 +13,14 @@ export function GlowBanner({ locale }: Localized) {
   const { props: { srcSet: desktop } } = getImageProps({ src: unwrap, alt: "", fill: true, sizes: "90vw" });
   const { props: { srcSet: mobile, ...image } } = getImageProps({ src: unwrapMobile, alt: "", fill: true, sizes: "92vw" });
   return (
-    <section className={home.section} aria-labelledby="glow-title">
+    <section className={`${home.section} ${home.flush}`} aria-labelledby="glow-title">
       <div className={`${home.inner} ${styles.banner}`}>
         <picture>
           <source media="(min-width: 768px)" srcSet={desktop} sizes="90vw" />
           <img {...image} srcSet={mobile} alt="" />
         </picture>
         <h2 id="glow-title">{copy.title[0]} <br />{copy.title[1]}</h2>
-        <ButtonLink tone="dark" href={href("body-care")}>{copy.action}</ButtonLink>
+        <ButtonLink tone="dark" className={styles.action} href={href("body-care")}>{copy.action}</ButtonLink>
       </div>
     </section>
   );

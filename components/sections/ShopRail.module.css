@@ -33,16 +33,23 @@
 .tile:hover img { scale: 1.04; }
 .tile[data-dim=true]::after { content: ""; position: absolute; inset: 0; background: #00000033; }
 .tile[data-notched=true] { overflow: visible; border-radius: 0; background: none; }
+.tile[data-notched=true] { height: 10.6875rem; }
 .tile[data-notched=true] img { transition: none; scale: 1; }
+.tile[data-top=true] img { object-position: top; }
+.tile[data-masked=true] { border-radius: 0; background: none; mask: url(/home/tile-mask.png) center / 100% 100%; }
 .tile span { position: relative; z-index: 1; padding-inline: .5rem; text-wrap: balance; }
 .progress { position: relative; width: 6.0791rem; height: .456rem; border-radius: .58rem; background: #eaeaea; }
 .progress span { position: absolute; top: .0625rem; height: .304rem; border-radius: .58rem; background: black; transition: inset-inline-start .15s linear; }
 @media (min-width: 768px) {
   .wrap { gap: 3rem; }
+  .wrap:has([data-masked=true]) { gap: 5.8rem; }
+  .rail:has([data-masked=true]) { scroll-snap-type: none; }
   .rail { gap: 1.5rem; }
   .item { width: 17.375rem; }
   .item:nth-child(even) { margin-top: 6rem; }
-  .tile { height: 17.5rem; border-radius: 1rem; font-size: 2rem; }
+  .tile, .tile[data-notched=true] { height: 17.5rem; }
+  .tile { border-radius: 1rem; font-size: 2rem; }
+  .tile:is([data-notched=true], [data-masked=true]) { border-radius: 0; }
   .progress { width: 10rem; height: .75rem; border-radius: .958rem; background: #e2e2e299; }
   .progress span { top: .125rem; height: .5rem; border-radius: .958rem; }
 }

@@ -1,4 +1,10 @@
 import type { StaticImageData } from "next/image";
+import giftCard100 from "@/public/gifts/gift-card-100.png";
+import giftCard200 from "@/public/gifts/gift-card-200.png";
+import giftCard300 from "@/public/gifts/gift-card-300.png";
+import giftCard400 from "@/public/gifts/gift-card-400.png";
+import giftCard500 from "@/public/gifts/gift-card-500.png";
+import giftCard1000 from "@/public/gifts/gift-card-1000.png";
 import bodyButter from "@/public/shop/body-butter.jpg";
 import bodyCream from "@/public/shop/body-cream.jpg";
 import bodyLotion from "@/public/shop/body-lotion.jpg";
@@ -19,9 +25,16 @@ import scentPowdery from "@/public/shop/scent-powdery.jpg";
 import scentSweet from "@/public/shop/scent-sweet.jpg";
 import scrub from "@/public/shop/scrub.png";
 import tanOil from "@/public/shop/tan-oil.jpg";
-import type { Destination, Locale } from "@/components/site";
+import bride from "@/public/routines/bride.jpg";
+import eid from "@/public/routines/eid.jpg";
+import mum from "@/public/routines/mum.jpg";
+import sensitive from "@/public/routines/sensitive.jpg";
+import starter from "@/public/routines/starter.jpg";
+import { labels, type Destination, type Locale } from "@/components/site";
 
 export type ShopKind = "product" | "scent";
+
+export type ResultsKind = ShopKind | "gift" | "routine";
 
 export type Tile = {
   id: string;
@@ -30,6 +43,9 @@ export type Tile = {
   to: Destination;
   dim?: boolean;
   notched?: boolean;
+  masked?: boolean;
+  top?: boolean;
+  copy?: boolean;
 };
 
 const products = [
@@ -77,13 +93,25 @@ export function shopTiles(kind: ShopKind, locale: Locale): Tile[] {
     ({ id, label: scentNames[id][i], image, to: id, dim, notched }));
 }
 
+const routines = [
+  { id: "eid", image: eid }, { id: "starter", image: starter, masked: true }, { id: "mum", image: mum, top: true },
+  { id: "bride", image: bride, top: true }, { id: "sensitive", image: sensitive },
+] as const;
+const routineNames = { eid: "تجمعات\nالعيد", starter: "مبتدئ", mum: "أم مشغولة", bride: "عروسة", sensitive: "البشرة\nالحساسة" };
+
+export function routineTiles(locale: Locale): Tile[] {
+  const tiles: Tile[] = routines.map(tile =>
+    ({ ...tile, to: tile.id, label: locale === "ar" ? routineNames[tile.id] : labels[tile.id][0].replace(" Gathering", "\nGathering") }));
+  return [...tiles, { ...tiles[0], id: "eid-end", copy: true }];
+}
+
 const en = {
-  home: "Home Page", crumbs: "Breadcrumb", categories: "Categories", lead: "Shop", by: "By",
+  home: "Home Page", all: "All", giftCard: "Gift Card", crumbs: "Breadcrumb", categories: "Categories", lead: "Shop", by: "By",
   rest: { product: "Product", scent: "Scent" },
   tiles: { product: "Shop by product", scent: "Shop by scent" },
   results: "Products", filters: "Filters", sort: "Sort:", active: "Active:", clear: "Clear all",
   remove: "Remove filter", view: "View", grid: "Grid view", list: "List view",
-  filter: { availability: "Availability", scent: "Scent", product: "Product", price: "Price range" },
+  filter: { availability: "Availability", scent: "Scent", product: "Product", price: "Price Range" },
   options: {
     availability: ["In stock", "Out of stock"],
     scent: ["Vanilla", "Rose", "Jasmine", "Peach", "Oud", "Musk"],
@@ -93,7 +121,7 @@ const en = {
 };
 
 const ar: typeof en = {
-  home: "الصفحة الرئيسية", crumbs: "مسار التنقل", categories: "الفئات", lead: "تسوق", by: "عبر",
+  home: "الصفحة الرئيسية", all: "الجميع", giftCard: "بطاقة هدية", crumbs: "مسار التنقل", categories: "الفئات", lead: "تسوق", by: "عبر",
   rest: { product: "المنتج", scent: "الرائحة" },
   tiles: { product: "تسوق حسب المنتج", scent: "تسوق حسب الرائحة" },
   results: "المنتجات", filters: "الفلاتر", sort: "ترتيب:", active: "نشيط:", clear: "مسح الكل",
@@ -109,4 +137,9 @@ const ar: typeof en = {
 
 export const shopCopy = (locale: Locale) => (locale === "ar" ? ar : en);
 
-export const initialFilter = { product: { scent: 0 }, scent: { product: 8 } } as const;
+export const initialFilter = { product: { scent: 0 }, scent: { product: 8 }, gift: { product: 8 }, routine: { scent: 0 } } as const;
+
+export const giftCards = [
+  [100, giftCard100], [200, giftCard200], [300, giftCard300],
+  [400, giftCard400], [500, giftCard500], [1000, giftCard1000],
+] as const;

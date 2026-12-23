@@ -1,0 +1,24 @@
+.crumbs, .overview { width: min(100% - 2.5rem, 90rem); margin-inline: auto; }
+.crumbs { margin-top: 1.5rem; padding-inline: .25rem; }
+.overview { display: flex; flex-direction: column; gap: 1.75rem; margin-top: 2.5rem; padding-bottom: 2rem; }
+.overview[data-card=true] { margin-top: 2rem; }
+.buy { display: flex; flex-direction: column; gap: 1.75rem; min-width: 0; }
+.header { display: flex; flex-direction: column; gap: 7px; color: black; line-height: normal; }
+.header h1 { font-size: 1.75rem; font-weight: 700; color: #1f1b1a; }
+.tagline { color: var(--color-body); font-size: 1rem; }
+.rating { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 1.625rem; padding-top: 4px; font-size: .75rem; color: #1f1b1a; }
+.rating span { display: flex; }
+.rating a { text-underline-position: from-font; }
+.rating a:hover { text-decoration: underline; }
+.price { padding-top: 4px; font-size: 1.75rem; font-weight: 700; }
+@media (min-width: 768px) {
+  .crumbs { margin-top: 2rem; width: min(100% - 2 * var(--gutter), 90rem); padding-inline: 0; }
+  .overview[data-card=true] { margin-top: 3rem; }
+  .overview { width: min(100% - 2 * (var(--gutter) - .75rem), 90rem); display: grid; grid-template-columns: minmax(0, 671fr) minmax(0, 569fr); column-gap: 4.9%; align-items: start; margin-top: 3rem; padding-bottom: 0; }
+  .rating { min-height: 0; }
+  .rating a { color: black; font-family: var(--accent); text-decoration: underline; }
+  .buy { gap: 3rem; }
+  .header h1 { font-size: 2.25rem; color: black; }
+  .tagline { font-size: 1.125rem; }
+  .price { font-size: 2.25rem; }
+}

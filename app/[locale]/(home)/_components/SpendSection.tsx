@@ -1,9 +1,9 @@
 import { site, type Localized } from "@/components/site";
 import { StickerWord } from "@/components/sections/SectionHeading";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { homeCopy, stickers } from "./content";
-import { GiftDrop } from "./GiftDrop";
-import home from "./home.module.css";
+import { Reveal } from "@/components/ui/Reveal";
+import { homeCopy } from "./content";
+import home from "@/components/sections/blocks.module.css";
 import styles from "./SpendSection.module.css";
 
 export function SpendSection({ locale }: Localized) {
@@ -11,7 +11,7 @@ export function SpendSection({ locale }: Localized) {
   const copy = homeCopy(locale).spend;
   return (
     <section className={home.section} aria-labelledby="spend-title">
-      <GiftDrop className={`${home.inner} ${styles.panel}`}>
+      <Reveal className={`${home.inner} ${styles.panel}`}>
         <div className={styles.art}>
           {[["set", 500], ["tube", 300], ["lotion", 800]].map(([kind, amount]) => (
             <div key={kind} className={styles.gift} data-gift={kind}>
@@ -21,10 +21,10 @@ export function SpendSection({ locale }: Localized) {
           ))}
         </div>
         <div className={styles.copy}>
-          <h2 id="spend-title"><strong>{copy.lead} <StickerWord word={copy.more} color={stickers.sky} /></strong><span>{copy.rest}</span></h2>
-          <ButtonLink tone="dark" href={href("shop")}>{copy.action}</ButtonLink>
+          <h2 id="spend-title"><strong>{copy.lead} <StickerWord>{copy.more}</StickerWord></strong><span>{copy.rest}</span></h2>
+          <ButtonLink tone="compact" href={href("shop")}>{copy.action}</ButtonLink>
         </div>
-      </GiftDrop>
+      </Reveal>
     </section>
   );
 }

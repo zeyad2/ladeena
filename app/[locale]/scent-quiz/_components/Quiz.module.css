@@ -1,0 +1,84 @@
+.quiz {
+  --shift: 1.625rem;
+  --tile: clamp(8.5rem, 24svh, 11.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: min(100% - 2 * var(--gutter), 64rem);
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 6svh, 4rem) 4rem;
+  color: black;
+  text-align: center;
+  line-height: normal;
+}
+.quiz h1 { outline: none; }
+.title { font-size: 1.75rem; font-weight: 700; }
+.title span { font-size: .9em; }
+.text { color: var(--color-body); font-size: 1rem; }
+.text strong { display: block; }
+.try { color: var(--color-body); font-size: 1.25rem; font-weight: 700; }
+.ask { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; width: 100%; }
+.ask h1 { font-size: 1.25rem; font-weight: 700; }
+.options, .matches { display: grid; grid-template-columns: repeat(2, minmax(0, 10.25rem)); justify-content: center; gap: 1rem; width: 100%; list-style: none; }
+.option { position: relative; padding: 5px; border-radius: 1.25rem; box-shadow: inset 0 0 0 3px #c4c4c4; cursor: pointer; transition: box-shadow .2s; }
+.option:has(:checked) { box-shadow: inset 0 0 0 5px #454545; padding: 8px; }
+.option:has(:focus-visible) { outline: 2px solid black; outline-offset: 3px; }
+.option:nth-child(even), .matches li:nth-child(even) { translate: 0 var(--shift); }
+.options, .matches { margin-bottom: var(--shift); }
+.art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  height: var(--tile);
+  overflow: hidden;
+  border-radius: 1rem;
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: pre-line;
+}
+.option:has(:checked) .art { height: calc(var(--tile) - 6px); }
+.art img { z-index: -2; object-fit: cover; }
+.art::after { content: ""; position: absolute; inset: 0; z-index: -1; background: #0006; }
+.button {
+  min-width: 10rem;
+  padding: .75rem 1.5rem;
+  border-radius: 999px;
+  background: black;
+  color: white;
+  font-size: 1rem;
+  line-height: 1.375rem;
+  transition: background .2s;
+}
+.button[data-size=small] { min-width: 7.5rem; }
+.button:hover { background: #353535; }
+.button:disabled { background: #767676; cursor: not-allowed; }
+.matches:has(li:only-child) { grid-template-columns: minmax(0, 13rem); margin-bottom: 0; }
+.matches li { display: flex; flex-direction: column; gap: .75rem; }
+.matches a { display: inline-flex; align-items: center; align-self: center; gap: .25rem; font-size: 1rem; }
+.matches a:hover, .actions button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.matches a:dir(rtl) img { scale: -1 1; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem 1.75rem; }
+.actions button { display: inline-flex; align-items: center; gap: .5rem; padding-block: .5rem; font-size: 1rem; }
+@media (min-width: 768px) {
+  .quiz {
+    --shift: clamp(1.5rem, 9.4svh, 6rem);
+    --tile: clamp(7rem, 78svh - 23rem, 17.5rem);
+    gap: 2.25rem;
+    padding-block: clamp(1.5rem, 12svh, 8rem) 6rem;
+  }
+  .title { font-size: 2.5rem; }
+  .text { font-size: 1.5rem; }
+  .try { font-size: 2rem; }
+  .ask { gap: 2.25rem; }
+  .ask h1 { font-size: 1.5rem; }
+  .options { display: flex; gap: 1.5rem; }
+  .option { width: 16.5rem; padding: 7px; }
+  .option:has(:checked) { box-shadow: inset 0 0 0 6px #454545; padding: 10px; }
+  .art { font-size: 1.5rem; }
+  .matches { --tile: 17.5rem; --shift: 3.1875rem; display: flex; gap: 1.5rem; }
+  .matches li { width: 16.5rem; gap: 1rem; }
+  .matches a, .actions button { font-size: 1.125rem; }
+}

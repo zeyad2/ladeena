@@ -1,8 +1,10 @@
+.ritual { --text-max: 34.875rem; }
 .steps {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  margin-top: 2.25rem;
+  margin-top: 1.5rem;
+  padding-bottom: 1.625rem;
 }
 .steps li {
   position: relative;
@@ -18,7 +20,7 @@
 .steps li[data-step="2"] .art { left: -2.74%; top: -119.99%; }
 .steps li[data-step="3"] .art { left: -102.73%; top: -119.99%; }
 @media (min-width: 768px) {
-  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin-top: 3rem; padding-top: 2.25rem; }
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin-top: 3rem; padding-block: 2.25rem 0; }
   .steps li { height: clamp(18rem, 32vw, 28.75rem); border-radius: 1.5rem; }
   .steps li:nth-child(even) { translate: 0 -2.25rem; }
 }

@@ -2,9 +2,10 @@
   --edge: clamp(1.5rem, 100vw / 30, 4rem);
   --curve: 3.125rem;
   overflow: clip;
-  padding-top: calc(clamp(1rem, 100svh - 23vw - 38rem, 5rem) + 1.75vw);
+  padding-top: calc(clamp(1rem, 100svh - 23vw - var(--content, 39.5rem), 5rem) + 1.75vw);
   color: var(--color-body);
 }
+.footer:lang(ar) { --content: 38rem; }
 .newsletter {
   position: relative;
   display: flex;
@@ -27,13 +28,16 @@
   z-index: -1;
 }
 .newsletter h2 { font-size: clamp(2rem, 3.33vw, 3rem); line-height: 1.35; }
-.newsletter:dir(rtl) h2 { translate: 0 max(-3rem, -2.5vw); }
+.newsletter:dir(rtl) h2 { line-height: 1.2; translate: 0 max(-3rem, -2vw); }
 .newsletter h2 span {
   font-size: .75em;
   padding: .167em .667em;
   background: var(--color-peachy-pink);
   border-radius: var(--radius-pill);
   display: inline-block;
+  position: relative;
+  top: -.25em;
+  margin-block: -.2em;
   rotate: -10deg;
   animation: bounce 2.4s ease-in-out infinite;
 }
@@ -67,7 +71,6 @@
   background: white;
   box-shadow: 2px -24px 60px #ffcece40;
   font-size: .875rem;
-  line-height: 1.36;
 }
 .top { display: grid; grid-template-columns: 24.85% 1fr; }
 .registration { display: flex; flex-direction: column; gap: 1.56rem; font-size: 1rem; }
@@ -78,23 +81,24 @@
   grid-template-columns: 114fr 86fr 108fr 116fr 86fr 86fr 86fr;
   gap: clamp(1rem, calc(15vw - 10.125rem), 4.5rem);
 }
+.directory:lang(ar) { grid-template-columns: 113fr 115fr 119fr 156fr 102fr 107fr 114fr; gap: clamp(.5rem, calc(8vw - 5.375rem), 2.5rem); }
 .directory > div { display: flex; flex-direction: column; align-items: start; gap: .5rem; }
 .directory h3 { font-weight: 700; color: black; margin-bottom: .5rem; }
 .directory a:hover, .social a:hover { color: var(--color-clay); text-decoration: underline; }
 .bottom {
   border-top: 1px solid #dbc1bc4d;
-  margin-block: min(4rem, 7.1svh);
+  margin-block: min(4rem, 7.1svh) min(2.7rem, 4.8svh);
   display: flex;
   align-items: end;
   justify-content: space-between;
   padding-top: 1rem;
   gap: 1rem;
 }
-.credit small { display: block; font-size: .75rem; margin-top: .75rem; color: black; }
+.credit small { display: block; font: .75rem Arial, sans-serif; margin-top: .75rem; color: black; }
 .social, .payments { display: flex; align-items: center; gap: 1rem; }
 .footer:dir(rtl) :is(.social,.payments) { direction: rtl; }
 .payments { width: min(30vw, 26.7rem); gap: 3.75%; }
-.wordmark { display: block; margin-inline: auto; width: min(100%, 165svh); }
+.wordmark { display: block; margin-inline: auto; width: min(76.8%, 101svh); }
 .wordmark img { width: 100%; }
 
 @media (min-width: 1230px) {
@@ -110,7 +114,7 @@
   .footer { padding-top: calc(1.75vw + 1.5rem); }
   .top { display: block; }
   .registration { flex-direction: row; margin-bottom: 1.5rem; }
-  .directory { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .directory, .directory:lang(ar) { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
   .bottom { flex-wrap: wrap; margin-block: 1.5rem; }
   .payments { width: min(48vw, 24rem); }
   .newsletter { min-height: 10rem; padding-top: 2rem; }
@@ -122,8 +126,7 @@
   .newsletter:dir(rtl) h2 { translate: 0 -2svh; }
   .newsletter h2 { font-size: clamp(2rem, 5svh, 3rem); }
   .surface { padding-top: min(3.333vw, 4svh); }
-  .bottom { margin-block: clamp(1rem, 14svh - 6.5rem, 4rem); }
-  .wordmark { width: min(100%, 150svh); }
+  .bottom { margin-block: clamp(1rem, 14svh - 6.5rem, 4rem) clamp(1rem, 9.5svh - 4.4rem, 2.7rem); }
 }
 @media (min-width: 1120px) and (max-height: 800px) {
   .directory > div { gap: .25rem; }
@@ -142,23 +145,27 @@
     min-height: 0;
   }
   .newsletter h2 { font-size: 1.75rem; text-align: center; }
-  .newsletter:dir(rtl) h2 { translate: none; }
-  .newsletter h2 span { font-size: 1em; padding: .14em .43em; }
+  .newsletter:dir(rtl) h2 { translate: none; font-weight: 700; }
+  .newsletter h2 span { top: -.18em; margin-inline: -.2em; font-size: 1em; font-weight: 400; padding: .14em .43em; }
+  .newsletter input::placeholder { color: #ffffffa8; }
+  .newsletter button:lang(ar) { font-size: 1.125rem; }
   .newsletter form { width: min(100%, 28rem); padding: .36rem; }
   .newsletter:has([role=status]) { padding-bottom: 4rem; }
   .newsletter input { padding-inline: min(1.1rem, 3vw); }
-  .newsletter button { font-size: .875rem; width: auto; }
+  .newsletter button:lang(en) { font-size: .875rem; }
+  .newsletter button { width: auto; }
   .newsletter form p { inset-inline: .5rem; font-size: .75rem; }
   .surface { box-shadow: none; }
   .top { display: block; }
   .registration { gap: 1.5rem; font-size: .875rem; margin-bottom: 3rem; }
   .registration > div { gap: .875rem; }
   .registration img { width: 2rem; }
-  .directory { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .directory, .directory:lang(ar) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
   .directory h3 { font-size: .75rem; margin-bottom: .25rem; }
   .directory > div:nth-child(4) { max-width: 7.6rem; }
   .bottom { flex-direction: column; margin-block: 1.5rem; padding-top: .625rem; gap: 2rem; }
   .credit { align-self: start; font-size: .75rem; }
   .credit small { margin-top: .5rem; }
   .payments { width: min(100%, 24rem); align-self: center; }
+  .wordmark { width: 95.8%; padding-block: 1.1875rem 1rem; }
 }

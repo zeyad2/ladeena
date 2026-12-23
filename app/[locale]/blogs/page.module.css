@@ -1,0 +1,8 @@
+.page { padding-top: .375rem; padding-bottom: 2.5rem; background: white; }
+:where(.page > * + *) { margin-top: 2.5rem; }
+.crumbs { width: min(100% - 2 * var(--gutter), 90rem); margin: 1.5rem auto 0; }
+@media (min-width: 768px) {
+  .page { padding-top: 1rem; padding-bottom: 3rem; }
+  :where(.page > * + *) { margin-top: 3rem; }
+  .crumbs { margin-top: 2rem; }
+}

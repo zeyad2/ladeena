@@ -39,14 +39,16 @@
   line-height: normal;
   white-space: nowrap;
 }
-.gift strong { color: #d96460; font-size: 1.385em; direction: ltr; }
+.gift p:lang(ar) { font-weight: 400; }
+.gift strong:lang(ar) { font-size: 1.231em; }
+.gift strong { color: #d96460; font-weight: 700; font-size: 1.385em; direction: ltr; }
 .gift[data-gift=set] { --cx: 43.56; --w: 47.94; --top: -43.86; --h: 123.09; --lx: 27.12; --ly: 87.36; --art: url(/home/gift-hanging-set.png); }
 .gift[data-gift=set] .hang { background-size: 282.65% 147.42%; background-position: 3.44% 0; }
 .gift[data-gift=tube] { --cx: 19.94; --w: 31.09; --top: 0; --h: 151.97; --lx: 15.2; --ly: 161.53; --art: url(/home/gift-hanging-tube.png); }
 .gift[data-gift=lotion] { --cx: 77.92; --w: 40.64; --top: -1.17; --h: 148.83; --lx: 14.65; --ly: 156.45; --art: url(/home/gift-hanging-lotion.png); }
 .panel:lang(ar) .gift[data-gift=set] { --cx: 47.07; --top: -40.56; --lx: 30.26; --ly: 89.33; }
 .panel:lang(ar) .gift[data-gift=tube] { --cx: 84.54; --lx: 11.26; --ly: 160.4; }
-.panel:lang(ar) .gift[data-gift=lotion] { --cx: 17.4; --lx: 18.57; --ly: 154.8; }
+.panel:lang(ar) .gift[data-gift=lotion] { --cx: 18.4; --lx: 18.57; --ly: 154.8; }
 .copy {
   position: relative;
   display: flex;
@@ -63,8 +65,8 @@
 .copy h2 > span:lang(en) { font-style: italic; }
 .panel[data-state=waiting] .hang { translate: 0 -130%; }
 .panel[data-state=waiting] .gift p { opacity: 0; }
-.panel[data-state=dropping] .hang { transition: translate 1s cubic-bezier(.3, 1.35, .55, 1) var(--delay); }
-.panel[data-state=dropping] .gift p { transition: opacity .5s calc(var(--delay) + .7s); }
+.panel[data-state=playing] .hang { transition: translate 1s cubic-bezier(.3, 1.35, .55, 1) var(--delay); }
+.panel[data-state=playing] .gift p { transition: opacity .5s calc(var(--delay) + .7s); }
 .gift[data-gift=set] { --delay: .1s; }
 .gift[data-gift=tube] { --delay: .7s; }
 .gift[data-gift=lotion] { --delay: 1.3s; }
@@ -77,7 +79,7 @@
   .panel:lang(ar) .gift[data-gift=set] { --cx: 51.95; --top: -54.83; --lx: 21.67; --ly: 46.33; }
   .panel:lang(ar) .gift[data-gift=tube] { --cx: 80.43; --lx: 10.5; --ly: 73; }
   .panel:lang(ar) .gift[data-gift=lotion] { --cx: 18.82; --lx: 9.72; --ly: 73.17; }
-  .gift strong { font-size: 1.333em; }
+  .gift strong, .gift strong:lang(ar) { font-size: 1.333em; }
   .copy { position: absolute; inset: auto 0 max(1.5rem, 9.33cqh); padding-bottom: 0; }
   .copy h2 { font-size: clamp(1.75rem, 2.5vw, 2.25rem); line-height: normal; }
   .copy h2 > span:lang(en) { font-style: normal; }

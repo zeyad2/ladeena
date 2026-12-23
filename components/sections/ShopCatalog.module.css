@@ -1,31 +1,17 @@
 .page { padding-top: .375rem; background: white; }
-.inner { width: min(100% - 2 * var(--gutter), 90rem); margin-inline: auto; }
-.head { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem; }
-.crumbs { display: flex; align-items: center; gap: .5rem; list-style: none; color: #55423fcc; font-size: .75rem; }
-.crumbs [aria-current] { color: black; font-weight: 700; }
-.slash { color: #55423f66; letter-spacing: .1em; }
-.tabs { border-bottom: 1px solid #00000047; overflow-x: auto; scrollbar-width: none; }
-.tabs::-webkit-scrollbar { display: none; }
-.tabs ul { display: flex; gap: 1.5rem; padding-block: 1rem; list-style: none; width: max-content; }
-.tabs a { display: block; color: #55423fcc; font-size: 1rem; }
-.tabs a[aria-current] { color: black; font-weight: 700; }
-.intro { padding: 2.5rem 1.5rem 1.5rem; }
-.card { display: flex; flex-direction: column; align-items: center; gap: 2rem; padding-block: 1.5rem; }
-.title { padding-inline: 1rem; text-align: center; font-size: 1.5rem; line-height: 1.2; color: black; }
+.intro { padding-block: 2.5rem 1.5rem; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2rem; padding-block: 3rem; }
+.title { padding-inline: 1rem; text-align: center; font-size: 1.5rem; line-height: normal; color: black; }
 .title strong, .rest { display: block; }
 .rest { font-weight: 400; }
+.upright .rest { font-style: normal; }
 .by { display: inline-block; }
 .card > :last-child { width: 100%; margin-inline: auto; }
 @media (min-width: 768px) {
   .page { padding-top: 1rem; }
-  .head { gap: 1.5rem; margin-top: 2rem; }
-  .crumbs { font-size: 1rem; }
-  .tabs a { font-size: 1.25rem; }
-  .tabs ul { gap: 2rem; }
-  .intro { padding: 3rem var(--gutter) 3rem; }
-  .card { gap: 3rem; padding: 3rem; border-radius: 2.25rem; }
+  .intro { padding-block: 3rem; }
+  .card { gap: 3rem; }
   .title { padding: 0; font-size: clamp(1.75rem, 2.78vw, 2.5rem); line-height: 1.2; }
-  .title strong { line-height: .8887; }
-  .rest:lang(en) { font-style: italic; }
+  .title:not(.upright) .rest:lang(en) { font-style: italic; }
   .by { font-size: .9em; }
 }

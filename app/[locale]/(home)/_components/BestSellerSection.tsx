@@ -6,8 +6,8 @@ import vanity from "@/public/home/best-vanity.png";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { site, type Localized } from "@/components/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { homeCopy, stickers } from "./content";
-import home from "./home.module.css";
+import { homeCopy } from "./content";
+import home from "@/components/sections/blocks.module.css";
 import styles from "./BestSellerSection.module.css";
 
 export function BestSellerSection({ locale }: Localized) {
@@ -17,7 +17,7 @@ export function BestSellerSection({ locale }: Localized) {
     <section className={home.section} aria-labelledby="best-title">
       <div className={home.inner}>
         <SectionHeading id="best-title" lead={copy.lead} rest={copy.rest}
-          sticker={{ word: copy.by, color: stickers.sky, line: 1 }}
+          line={1} sticker={copy.by}
           action={{ href: href("best-seller"), label: label("shop") }} />
       </div>
       <ul className={`${home.rail} ${styles.rail}`} tabIndex={0} aria-label={label("best-seller")}>

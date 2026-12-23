@@ -1,0 +1,13 @@
+.policy { display: flex; flex-direction: column; gap: 2rem; }
+.policy + .policy { margin-top: 1rem; }
+.policy section { color: black; font-size: 1.125rem; line-height: normal; }
+.policy h3 { margin-bottom: .75rem; font-size: 1.25rem; font-weight: 700; }
+.policy section p { white-space: pre-line; }
+.policy section :is(p, ul) + p { margin-top: 1lh; }
+.policy section ul { padding-inline-start: 1.5em; list-style: disc; }
+@media (min-width: 768px) {
+  .policy { gap: 3rem; }
+  .policy + .policy { margin-top: 6rem; }
+  .policy section { font-size: 1.5rem; }
+  .policy h3 { margin-bottom: 1rem; font-size: 2rem; }
+}

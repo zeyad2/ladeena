@@ -1,0 +1,16 @@
+.head { width: min(100% - 2 * var(--gutter), 90rem); display: flex; flex-direction: column; gap: 1.5rem; margin: 1.5rem auto 0; }
+.crumbs { display: flex; align-items: center; gap: .5rem; list-style: none; color: #55423fcc; font-size: .75rem; }
+.crumbs [aria-current], .crumbs .parent { color: black; font-weight: 700; }
+.slash { color: #55423f66; letter-spacing: .1em; }
+.head::after { content: ""; height: 1px; margin-top: -1.5rem; background: #00000047; }
+.tabs { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs ul { display: flex; gap: 1.5rem; padding-block: 1rem; list-style: none; width: max-content; }
+.tabs a { display: block; color: #55423fcc; font-size: 1rem; }
+.tabs a[aria-current] { color: black; font-weight: 700; }
+@media (min-width: 768px) {
+  .head { margin-top: 2rem; }
+  .crumbs { font-size: .875rem; }
+  .tabs a { font-size: 1.25rem; }
+  .tabs ul { gap: 2rem; }
+}

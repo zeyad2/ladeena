@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { contact, mapUrl, menus, site, stores, type Destination, type Localized } from "@/components/site";
+import { contact, help, mapUrl, menus, site, stores, type Destination, type Localized } from "@/components/site";
 import { Payments } from "@/components/ui/Payments";
 import { Newsletter } from "./Newsletter";
 import styles from "./FooterSection.module.css";
@@ -20,12 +20,9 @@ function Directory({ locale }: Localized) {
     <nav className={styles.directory} aria-label={ar ? "دليل الموقع" : "Footer"}>
       <div><h3>{ar ? "اكتشف" : "Explore"}</h3>{links(["your-way", "gifts", "blogs", "story"])}</div>
       <div><h3>{ar ? "منتجات" : "Products"}</h3>{links([...menus.shop, "best-seller", "offers"])}</div>
-      <div><h3>{ar ? "عائلة العطور" : "Scent Family"}</h3>{links(menus.scents)}</div>
-      <div><h3>{ar ? "مساعدة" : "Help"}</h3>
-        {links(["shipping", "privacy", "faqs", "contact"])}
-        <a href="#stores">{ar ? "موقع المتجر" : "Store location"}</a>
-      </div>
-      <div id="stores"><h3>{ar ? "مواقع المتاجر" : "Store Location"}</h3>
+      <div><h3>{ar ? "عائلة العطور" : "Scent Family"}</h3>{links(menus.scents.filter(id => id !== "scent-quiz"))}</div>
+      <div><h3>{ar ? "مساعدة" : "Help"}</h3>{links(help)}</div>
+      <div><h3>{ar ? "موقع المتجر" : "Store Location"}</h3>
         {stores.map(store => <a key={store[0]} href={mapUrl(store[0])} target="_blank" rel="noreferrer">{store[ar ? 1 : 0]}</a>)}
       </div>
       <div><h3>{ar ? "حسابك" : "Account"}</h3>{links(["sign-in", "register"])}</div>
@@ -70,10 +67,7 @@ export function FooterSection({ locale }: Localized) {
           </div>
         </div>
         <Link href={home} className={styles.wordmark}>
-          <picture>
-            <source media="(max-width: 767px)" srcSet="/wordmark-mobile.svg" />
-            <Image src="/wordmark.svg" width={1344} height={230} alt="Ladeena" />
-          </picture>
+          <Image src="/wordmark.svg" width={1031.82} height={290.574} alt="Ladeena" />
         </Link>
       </div>
     </footer>

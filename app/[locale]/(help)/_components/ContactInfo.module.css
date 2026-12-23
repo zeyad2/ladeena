@@ -1,0 +1,22 @@
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .8125rem;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  background: white;
+  box-shadow: 4px 5px 33px #0000001a;
+  color: black;
+}
+.title { display: flex; align-items: center; justify-content: space-between; padding-bottom: .5rem; }
+.title h2 { font-size: .75rem; font-weight: 700; }
+.card a { display: flex; align-items: center; align-self: flex-start; gap: .8125rem; font: .75rem var(--accent); color: var(--color-body); }
+.card a:hover { text-decoration: underline; }
+.card a span { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 999px; background: #fff3f2; }
+@media (min-width: 768px) {
+  .card { gap: 1rem; padding: 2rem; }
+  .title h2 { font-size: 1rem; }
+  .card a { gap: 1rem; font: inherit; color: black; }
+  .card a span { width: 2.5rem; height: 2.5rem; }
+}

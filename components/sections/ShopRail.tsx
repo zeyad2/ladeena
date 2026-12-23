@@ -16,7 +16,9 @@ export function ShopRail({ locale, tiles, label }: Localized & { tiles: Tile[]; 
     const node = rail.current;
     if (!node) return;
     const sign = getComputedStyle(node).direction === "rtl" ? -1 : 1;
-    node.scrollLeft = sign * (node.scrollWidth - node.clientWidth) / 2;
+    const focus = node.querySelector<HTMLElement>("[data-masked=true]")?.parentElement;
+    if (focus && node.clientWidth < 768) node.scrollLeft = focus.offsetLeft - node.offsetLeft - (node.clientWidth - focus.offsetWidth) / 2;
+    else node.scrollLeft = sign * (node.scrollWidth - node.clientWidth) / 2;
   }, []);
 
   useEffect(() => {
@@ -39,8 +41,9 @@ export function ShopRail({ locale, tiles, label }: Localized & { tiles: Tile[]; 
     <div className={styles.wrap}>
       <ul ref={rail} className={styles.rail} onScroll={measure} tabIndex={0} aria-label={label}>
         {tiles.map(tile => (
-          <li key={tile.id} className={styles.item}>
-            <Link href={href(tile.to)} className={styles.tile} data-dim={tile.dim ?? false} data-notched={tile.notched ?? false}>
+          <li key={tile.id} className={styles.item} aria-hidden={tile.copy}>
+            <Link href={href(tile.to)} className={styles.tile} tabIndex={tile.copy ? -1 : undefined}
+              data-dim={tile.dim ?? false} data-notched={tile.notched ?? false} data-masked={tile.masked ?? false} data-top={tile.top ?? false}>
               <Image src={tile.image} alt="" fill sizes="(max-width: 767px) 147px, 278px" />
               <span>{tile.label}</span>
             </Link>

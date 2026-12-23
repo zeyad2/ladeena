@@ -1,0 +1,6 @@
+.page { padding-top: .375rem; background: white; }
+.crumbs { width: min(100% - 2 * var(--gutter), 90rem); margin: 1.5rem auto 0; }
+@media (min-width: 768px) {
+  .page { padding-top: 1rem; }
+  .crumbs { margin-top: 2rem; }
+}

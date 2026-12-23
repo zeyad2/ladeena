@@ -1,6 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource/tajawal/arabic-400.css";
-@import "@fontsource/tajawal/arabic-700.css";
+@import "./fonts/tajawal.css";
 
 @theme static {
   --color-peachy-pink: #f6a5a2;
@@ -38,6 +37,7 @@
 }
 
 :root {
+  --accent: var(--jakarta), Tajawal, var(--satoshi), sans-serif;
   --gutter: 1.5rem;
   --banner: 2.5rem;
   --nav-inset: .75rem;
@@ -64,6 +64,7 @@
 }
 @media (min-width: 70rem) {
   :root { --nav-height: clamp(4rem, 9.6svh, 4.82rem); }
+  :root:dir(rtl) { --nav-height: clamp(4rem, 9.2svh, 4.65rem); }
 }
 @media (max-height: 30rem) {
   :root { --nav-height: 2.875rem; --nav-inset: .375rem; --banner: 1.875rem; }
@@ -72,6 +73,7 @@
   body { font-family: var(--satoshi), Arial, sans-serif; line-height: normal; }
   html[dir=rtl] body { font-family: Tajawal, var(--satoshi), sans-serif; }
   button, summary { cursor: pointer; }
+  strong { font-weight: 700; }
   :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   body:has(dialog[open]) { overflow: hidden; }
   ::selection { background: var(--color-blush); color: var(--color-ink); }

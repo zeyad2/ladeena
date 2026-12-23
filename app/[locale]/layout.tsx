@@ -16,6 +16,15 @@ const satoshi = localFont({
   display: "swap",
 });
 
+const jakarta = localFont({
+  src: "../fonts/plus-jakarta-sans.woff2",
+  weight: "200 800",
+  variable: "--jakarta",
+  display: "swap",
+  adjustFontFallback: false,
+  preload: false,
+});
+
 export const metadata: Metadata = {
   title: "Ladeena | House of Beauty",
   description: "Discover Ladeena body care, skincare, perfumes and gifts.",
@@ -29,7 +38,7 @@ export default async function Layout({ children, params }: LayoutProps<"/[locale
   const { locale } = await params;
   if (locale !== "en" && locale !== "ar") notFound();
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={satoshi.variable}>
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${satoshi.variable} ${jakarta.variable}`}>
       <body>
         <OfferBanner locale={locale} />
         {children}

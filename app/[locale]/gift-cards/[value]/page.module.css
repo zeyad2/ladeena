@@ -1,0 +1,8 @@
+.page { padding-top: .375rem; padding-bottom: 2.5rem; background: white; }
+:where(.page > * + *) { margin-top: 2.5rem; }
+.inner { width: min(100% - 2.5rem, 90rem); margin-inline: auto; }
+@media (min-width: 768px) {
+  .page { padding-top: 1rem; padding-bottom: 3rem; }
+  :where(.page > * + *) { margin-top: 3rem; }
+  .inner { width: min(100% - 2 * var(--gutter), 90rem); }
+}

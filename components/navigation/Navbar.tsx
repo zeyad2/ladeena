@@ -55,7 +55,7 @@ export function Navbar({ locale, overlay = false }: Localized & { overlay?: bool
           <Link href={home}>
             <picture>
               <source media="(width < 70rem)" srcSet={`/logo-mobile${logo}.svg`} />
-              <Image className={styles.logo} src={`/logo${logo}.svg`} width={153} height={26} alt="Ladeena" />
+              <Image className={styles.logo} src={`/logo${logo}.svg`} width={124.778} height={46.5645} alt="Ladeena" />
             </picture>
           </Link>
         </div>

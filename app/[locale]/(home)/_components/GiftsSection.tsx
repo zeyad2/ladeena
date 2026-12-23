@@ -5,8 +5,8 @@ import corporate from "@/public/home/gift-corporate.png";
 import sets from "@/public/home/gift-sets.jpg";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { site, type Destination, type Localized } from "@/components/site";
-import { homeCopy, stickers } from "./content";
-import home from "./home.module.css";
+import { homeCopy } from "./content";
+import home from "@/components/sections/blocks.module.css";
 import styles from "./GiftsSection.module.css";
 
 const gifts: [Destination, StaticImageData][] = [["gift-sets", sets], ["gift-cards", cards], ["corporate", corporate]];
@@ -18,7 +18,7 @@ export function GiftsSection({ locale }: Localized) {
     <section className={home.section} aria-labelledby="gifts-title">
       <div className={home.inner}>
         <SectionHeading id="gifts-title" lead={copy.lead} rest={copy.rest} text={copy.text}
-          sticker={{ word: copy.way, color: stickers.pink, line: 2 }}
+          sticker={copy.way}
           action={{ href: href("gifts"), label: copy.action }} />
       </div>
       <ul className={`${home.rail} ${styles.gifts}`}>

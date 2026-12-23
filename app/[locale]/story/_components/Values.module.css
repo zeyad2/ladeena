@@ -1,0 +1,52 @@
+.section {
+  --shift: clamp(2rem, 9svh, 6rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: min(100% - 2 * var(--gutter), 90rem);
+  margin-inline: auto;
+  padding-block: 1.5rem;
+}
+.section h2 { color: black; text-align: center; font-size: 1.5rem; font-weight: 400; line-height: normal; }
+.section h2 > * { display: block; }
+.section h2 span:lang(en) { font-style: italic; }
+.section ul { width: 100%; list-style: none; }
+.section li {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  height: 10.25rem;
+  overflow: hidden;
+  border-radius: .75rem;
+  color: white;
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: normal;
+  white-space: pre-line;
+}
+.section li img { z-index: -2; object-fit: cover; }
+.section li::after { content: ""; position: absolute; inset: 0; z-index: -1; background: #0003; }
+.section li:is(:nth-child(2), :nth-child(5)) { border-radius: 0; mask: url(/home/tile-mask.png) center / 100% 100%; }
+@media (max-width: 767px) {
+  .section ul { position: relative; height: 32.75rem; }
+  .section li { position: absolute; width: calc(50% - .5rem); }
+  .section li:nth-child(odd) { inset-inline-start: 0; }
+  .section li:nth-child(even) { inset-inline-end: 0; }
+  .section li:nth-child(1) { top: 0; }
+  .section li:nth-child(2) { top: 6.4375rem; }
+  .section li:nth-child(3) { top: 11.25rem; }
+  .section li:nth-child(4) { top: 17.6875rem; }
+  .section li:nth-child(5) { top: 22.5rem; }
+}
+@media (min-width: 768px) {
+  .section { gap: clamp(1.5rem, 4svh, 3rem); padding-block: clamp(2rem, 8svh, 5rem); }
+  .section h2 { font-size: 2.25rem; }
+  .section h2 span:lang(en) { font-style: normal; }
+  .section ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.75rem, 1.67vw, 1.5rem); }
+  .section li { height: clamp(10rem, 65svh - 12rem, 17.5rem); border-radius: 1rem; font-size: clamp(1rem, 2.22vw, 2rem); }
+  .section li:nth-child(even) { margin-top: var(--shift); }
+  .section li:nth-child(5) { border-radius: 1rem; mask: none; }
+}

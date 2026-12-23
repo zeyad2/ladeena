@@ -1,0 +1,6 @@
+.page { padding-top: .375rem; background: white; }
+.results { margin-top: 1.5rem; }
+@media (min-width: 768px) {
+  .page { padding-top: 1rem; }
+  .results { margin-top: 3rem; }
+}

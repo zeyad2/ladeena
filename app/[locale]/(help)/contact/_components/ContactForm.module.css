@@ -1,0 +1,5 @@
+.form { display: flex; flex-direction: column; align-items: flex-start; gap: 1.125rem; }
+.form label:lang(en) > span:first-child, .form div > label:lang(en) { text-transform: uppercase; }
+@media (max-width: 767px) {
+  .form label > span:first-child, .form div > label[for] { font: 600 .75rem var(--accent); }
+}

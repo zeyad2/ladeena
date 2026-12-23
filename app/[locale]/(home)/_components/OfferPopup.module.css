@@ -1,0 +1,54 @@
+.offer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: white;
+}
+.offer[open] { display: grid; place-items: center; animation: appear .3s ease-out; }
+.offer::backdrop { background: #02020299; backdrop-filter: blur(6px); }
+@keyframes appear { from { opacity: 0; } }
+.card {
+  position: relative;
+  width: min(28.6875rem, 78.7vw, (100svh - 9rem) * .869);
+  aspect-ratio: 459 / 528;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #fde3e2;
+  color: black;
+  text-align: center;
+  container-type: inline-size;
+}
+.card img { position: absolute; max-width: none; height: auto; translate: -50% -50%; pointer-events: none; }
+.ribbon { top: 11%; left: 51.5%; width: 114.7%; rotate: 17.86deg; }
+.bow { top: 63.8%; left: 50.2%; width: 115.4%; rotate: -13deg; }
+.card h2, .card p { position: absolute; inset-inline: 0; line-height: normal; }
+.card h2 { top: 28.2%; font-size: 7.843cqw; font-weight: 700; }
+.card p { top: 40.5%; color: var(--color-body); font-size: max(.75rem, 4.4cqw); }
+.code {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  translate: -50%;
+  padding: min(.75rem, 2.6cqw) 5.23cqw;
+  border-radius: 999px;
+  background: black;
+  color: white;
+  font-size: max(.75rem, 3.486cqw);
+  line-height: 1.15;
+  white-space: nowrap;
+  transition: background .2s;
+}
+.code:lang(en) { font-family: Arial, sans-serif; }
+.code:hover { background: #353535; }
+.dismiss { position: absolute; bottom: max(1.25rem, 2.3svh); padding: .25rem 1rem; color: #ffffffb3; font-size: 1rem; font-weight: 500; text-decoration: underline; text-underline-position: from-font; }
+.dismiss:hover { color: white; }
+.close { position: absolute; top: .75rem; inset-inline-end: .5rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; filter: brightness(0) invert(1); }
+@media (min-width: 768px) {
+  .card { border-radius: 1.5rem; }
+  .dismiss { font-size: 1.5rem; }
+  .close { top: 2rem; inset-inline-end: 2rem; }
+}

@@ -1,0 +1,32 @@
+.section { padding: 1.5rem 1.5rem 3rem; overflow-x: clip; line-height: normal; }
+.stack { display: flex; flex-direction: column; width: min(100%, 18.9375rem); min-height: 41.5rem; margin-inline: auto; }
+.card { position: relative; display: flex; flex: 0 0 8.375rem; border-radius: 1.3125rem; box-shadow: -8px 14px 20px #0000001a; }
+.card[data-open=true] { flex: 1 0 auto; }
+.card[data-kind=mission] { z-index: 1; background: white; color: black; rotate: 4deg; }
+.card[data-kind=vision] { margin-top: -1rem; background: black; color: white; }
+.card [hidden] { display: none; }
+.strip { display: flex; flex: 1; align-items: center; justify-content: center; gap: 1.25rem; border-radius: inherit; font-size: 1.55rem; font-weight: 700; }
+.strip img { width: 1.5rem; height: 1.5rem; }
+.panel { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; padding: 2rem 1rem; text-align: center; outline: none; }
+.panel:dir(rtl) { flex-direction: column-reverse; }
+.panel:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; border-radius: inherit; }
+.panel > img { width: 10rem; height: 10rem; }
+.panel h2 { font-size: 1.55rem; font-weight: 700; }
+.panel p { margin-top: 1.3125rem; font-size: 1.106rem; }
+.panel > div { animation: show .4s ease-out; }
+@keyframes show { from { opacity: 0; } }
+@media (min-width: 768px) {
+  .section { padding: clamp(3rem, 11svh, 7rem) var(--gutter); }
+  .stack { flex-direction: row; width: min(100%, 64.875rem); height: clamp(19rem, 45svh, 25.375rem); min-height: 0; }
+  .card { flex: 0 0 9.4375rem; border-radius: 1.5rem; transition: flex-grow .5s ease; }
+  .card[data-open=true] { flex: 1 0 9.4375rem; }
+  .card[data-kind=mission] { rotate: -4deg; }
+  .card[data-kind=vision] { margin-top: 0; margin-inline-start: -.75rem; }
+  .strip { direction: ltr; gap: 1.5rem; writing-mode: vertical-rl; rotate: 180deg; font-size: 2.25rem; }
+  .strip img { width: 2rem; height: 2rem; rotate: 180deg; }
+  .panel, .panel:dir(rtl) { flex-direction: row; gap: clamp(1.5rem, 3.1vw, 2.8125rem); padding: 0 clamp(1.5rem, 3.1vw, 2.8125rem); text-align: start; }
+  .panel > img { width: clamp(8rem, 16.7vw, 15rem); height: auto; }
+  .panel > div { max-width: 32rem; }
+  .panel h2 { font-size: clamp(1.5rem, 2.5vw, 2.25rem); }
+  .panel p { margin-top: 1.5rem; font-size: clamp(1rem, 1.67vw, 1.5rem); }
+}

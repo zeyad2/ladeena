@@ -1,0 +1,14 @@
+.intro { display: flex; flex-direction: column; align-items: center; gap: 1rem; width: min(100% - 3rem, 52.5rem); margin-inline: auto; min-height: 33.9375rem; justify-content: center; padding-block: 5rem; text-align: center; --sticker-y: .04em; }
+.intro h1 { display: flex; flex-direction: column; align-items: center; color: black; font-size: 1.75rem; line-height: normal; }
+.intro h1 > span { font-weight: 400; }
+.intro h1 > span > span { font-size: .857em; }
+.body { display: flex; flex-direction: column; gap: 1.35em; color: var(--color-body); font-size: 1.125rem; line-height: normal; }
+.body:lang(en) { line-height: 1.36; }
+.body strong { font-weight: 700; }
+@media (min-width: 768px) {
+  .intro { gap: 2.25rem; min-height: 0; --sticker-y: .07em; }
+  .intro:lang(ar) { --sticker-y: .1em; }
+  .intro h1 { font-size: 3rem; }
+  .intro h1 > span > span { font-size: 1em; padding: .125em .5em; }
+  .body { font-size: 1.5rem; }
+}

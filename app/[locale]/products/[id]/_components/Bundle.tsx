@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useId, useState } from "react";
 import serum from "@/public/home/product-serum.png";
 import { site, type Localized } from "@/components/site";
-import { productCopy } from "./content";
-import { Mixed } from "./Mixed";
+import { productCopy } from "@/components/sections/product/content";
+import { Mixed } from "@/components/sections/product/Mixed";
 import styles from "./Bundle.module.css";
 
 const items = [0, 1, 2, 3, 4];

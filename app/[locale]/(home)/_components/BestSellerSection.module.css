@@ -19,7 +19,7 @@
 .card:hover img { scale: 1.04; }
 .card h3 { font-size: 1.125rem; font-weight: 700; line-height: normal; text-shadow: 0 1px 6px #0003; }
 @media (min-width: 768px) {
-  .rail { --h: clamp(10rem, (100svh - 2 * var(--block) - 10.5rem) / 1.071, 42.25rem); --drop: calc(var(--h) * .071); gap: 1.5rem; }
+  .rail { --lift: clamp(0rem, 100svh - 60rem, 3rem); padding-top: var(--lift); --h: clamp(10rem, (100svh - 2 * var(--block) - var(--lift) - 9.5rem) / 1.071, 42.25rem); --drop: calc(var(--h) * .071); gap: 1.5rem; }
   .card { border-radius: 1.5rem; padding: 1rem; }
   .card h3 { font-size: 1.5rem; }
 }

@@ -1,0 +1,45 @@
+.page { display: flex; flex-direction: column; gap: 3rem; padding-bottom: 4rem; background: white; }
+.hero { --hero-text: 20rem; }
+.hero:lang(ar) { --hero-wide: 34rem; }
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: min(100% - 2.5rem, 58.625rem);
+  margin-inline: auto;
+  padding-block: 5.5rem 4.5rem;
+  text-align: center;
+  line-height: normal;
+}
+.brand h2 { color: black; font-size: 1.75rem; font-weight: 400; }
+.brand h2 > * { display: block; }
+.brand h2 strong > span { font-size: .85em; }
+.brand p { color: var(--color-body); font-size: 1.125rem; }
+.faqs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100% - 2 * var(--gutter), 64.875rem);
+  margin-inline: auto;
+  padding-block: 1.5rem;
+  color: black;
+  text-align: center;
+}
+.faqs h2 { font-size: 1.75rem; font-weight: 700; }
+.faqs > p { max-width: 34.875rem; margin-block: .75rem 2rem; color: var(--color-body); font-size: 1rem; line-height: normal; }
+.faqs > div { text-align: start; }
+@media (max-width: 767px) {
+  .page > :nth-child(-n + 3), .products { order: -1; }
+}
+@media (min-width: 768px) {
+  .page { gap: 0; padding-bottom: 8rem; }
+  .brand { gap: 1.5rem; padding-block: clamp(4rem, 12svh, 7.5rem) clamp(3rem, 12svh, 7.5rem); }
+  .brand h2 { font-size: clamp(2.25rem, 3.33vw, 3rem); }
+  .brand p { font-size: 1.5rem; }
+  .brand h2 strong > span { font-size: .75em; }
+  .faqs { padding-block: 8rem 9rem; }
+  .products { --block: clamp(2rem, 12svh, 7.5rem); }
+  .faqs h2 { font-size: 2.25rem; }
+  .faqs > p { margin-block: 1rem 3rem; font-size: 1.125rem; }
+}

@@ -1,0 +1,12 @@
+.wrap { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.rail { gap: .875rem; width: 100%; }
+.item { width: 10.25rem; display: flex; }
+.progress { position: relative; width: 6.0791rem; height: .4559rem; border-radius: 1rem; background: #eaeaea; }
+.progress span { position: absolute; top: 1px; height: .3039rem; border-radius: 1rem; background: black; transition: inset-inline-start .15s linear; }
+@media (min-width: 768px) {
+  .wrap { gap: 3rem; }
+  .rail { gap: 1.5rem; }
+  .item { width: 18.875rem; }
+  .progress { width: 10rem; height: .75rem; background: #dddddd99; }
+  .progress span { top: 2px; height: .5rem; }
+}

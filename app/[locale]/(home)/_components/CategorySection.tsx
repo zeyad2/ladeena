@@ -1,18 +1,18 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import bodyCare from "@/public/home/category-body-care.png";
+import bodyCare from "@/public/home/category-body-care.jpg";
 import gifts from "@/public/home/category-gifts.png";
 import sets from "@/public/home/category-sets.jpg";
 import yourWay from "@/public/home/category-your-way.jpg";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { site, type Destination, type Localized } from "@/components/site";
 import { CategoryMarquee } from "./CategoryMarquee";
-import { homeCopy, stickers } from "./content";
-import home from "./home.module.css";
+import { homeCopy } from "./content";
+import home from "@/components/sections/blocks.module.css";
 import styles from "./CategorySection.module.css";
 
 const categories: [Destination, StaticImageData, string?][] = [
-  ["body-care", bodyCare, "shaped"],
+  ["body-care", bodyCare, "wide-notch"],
   ["perfumes", yourWay, "zoom"],
   ["sets", sets],
   ["gifts", gifts, "shaped"],
@@ -34,7 +34,7 @@ export function CategorySection({ locale }: Localized) {
     <section className={home.section} aria-labelledby="category-title">
       <div className={home.inner}>
         <SectionHeading id="category-title" lead={copy.lead} rest={copy.rest}
-          sticker={{ word: copy.by, color: stickers.lilac, line: 1 }}
+          line={1} sticker={copy.by}
           action={{ href: href("shop"), label: label("shop") }} />
       </div>
       <CategoryMarquee>

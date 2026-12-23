@@ -5,7 +5,7 @@
   flex-direction: column;
   align-items: center;
   height: min(31.4375rem, 100svh - 3rem);
-  padding: 1.5rem 1rem 2.125rem;
+  padding: 1.5rem 1rem;
   overflow: hidden;
   border-radius: 1.5rem;
   background: #d9d9d9;
@@ -14,10 +14,12 @@
 }
 .banner img { z-index: -2; object-fit: cover; object-position: 50% 50%; }
 .banner h2 { margin-block: auto; font-size: 2.25rem; font-weight: 400; line-height: normal; text-shadow: 0 2px 18px #0003; }
+.action { position: absolute; bottom: 2.125rem; }
+@media (max-width: 767px) { .banner .action { padding: .695rem 1.19rem; font: .794rem Arial, sans-serif; } }
 @media (min-width: 768px) {
+  .action { bottom: 2rem; }
   .banner {
     height: clamp(20rem, 100svh - 2 * var(--block), 37.5rem);
-    padding-bottom: 2rem;
     border-radius: 3.5rem;
   }
   .banner img { object-position: 50% 75%; }

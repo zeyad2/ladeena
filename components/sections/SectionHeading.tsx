@@ -2,33 +2,31 @@ import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import styles from "./SectionHeading.module.css";
 
-export type Sticker = { word: string; color: string; line?: 1 | 2 };
-
 type Props = {
   id: string;
   lead: string;
   rest?: string;
-  sticker: Sticker;
+  sticker: string;
+  line?: 1 | 2;
   text?: ReactNode;
   action?: { href: string; label: ReactNode };
 };
 
-export function StickerWord({ word, color }: Sticker) {
-  return <span className={styles.sticker} style={{ background: color }}>{word}</span>;
+export function StickerWord({ children, low }: { children: ReactNode; low?: boolean }) {
+  return <span className={`${styles.sticker} ${low ? styles.low : ""}`}>{children}</span>;
 }
 
-export function SectionHeading({ id, lead, rest, sticker, text, action }: Props) {
-  const line = sticker.line ?? (rest ? 2 : 1);
+export function SectionHeading({ id, lead, rest, sticker, line = 2, text, action }: Props) {
   return (
     <div className={styles.head}>
       <div className={styles.copy}>
         <h2 id={id} className={styles.title}>
-          <strong>{lead}{line === 1 && <> <StickerWord {...sticker} /></>}</strong>
-          {rest !== undefined && <span className={styles.rest}>{rest}{line === 2 && <> <StickerWord {...sticker} /></>}</span>}
+          <strong>{lead}{line === 1 && <> <StickerWord>{sticker}</StickerWord></>}</strong>
+          {rest !== undefined && <span className={styles.rest}>{rest}{line === 2 && <> <StickerWord low>{sticker}</StickerWord></>}</span>}
         </h2>
         {text && <p className={styles.text}>{text}</p>}
       </div>
-      {action && <ButtonLink tone="dark" href={action.href}>{action.label}</ButtonLink>}
+      {action && <ButtonLink tone="compact" href={action.href}>{action.label}</ButtonLink>}
     </div>
   );
 }

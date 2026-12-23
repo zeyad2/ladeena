@@ -37,6 +37,8 @@
   max-height: calc(var(--screen) - var(--nav-height) - 2.5rem);
   overflow-y: auto;
 }
+.nav[data-overlay=true] .dropdown { background: #00000080; color: white; }
+.nav[data-overlay=true] .dropdown a:hover { color: var(--color-peachy-pink); opacity: 1; }
 .dropdown a { display: block; padding-block: .5rem; line-height: 1.375; }
 .dropdown a + a { margin-top: 1px; }
 .dropdown a:hover { color: var(--color-clay); }
@@ -56,15 +58,17 @@
 .nav[data-overlay=true] .search { background: #f0f0f0; }
 .search span { opacity: .6; }
 .bag { width: 28px; justify-content: center; }
+.logo { width: auto; height: calc(var(--nav-height) * .604); }
 .mobile { display: none; }
 @media (70rem <= width < 76rem) {
-  .logo { width: 8rem; }
   .links { font-size: .9375rem; }
 }
 @media (width >= 70rem) {
-  .account:dir(rtl) { order: 1; }
-  .bag:dir(rtl) { order: 2; }
-  .pin:dir(rtl) { order: 3; }
+  .logo:dir(rtl) { height: calc(var(--nav-height) * .626); }
+  .search:dir(rtl) { width: clamp(6.5rem, 9vw, 8.1rem); }
+  .nav[data-overlay=true] .account:dir(rtl) { order: 1; }
+  .nav[data-overlay=true] .bag:dir(rtl) { order: 2; }
+  .nav[data-overlay=true] .pin:dir(rtl) { order: 3; }
 }
 @media (width < 70rem) {
   .header { margin-inline: .5rem; }
@@ -73,7 +77,7 @@
   .links, .account { display: none; }
   .mobile { display: block; }
   .brand { gap: 12px; }
-  .logo { width: min(30.52vw, 119px); }
+  .logo { width: min(20.62vw, 5.025rem); height: auto; }
   .actions { gap: 0; }
   .language { gap: 5.5px; padding: 5.5px 11px; margin-inline-end: 6px; }
   .language img { width: 13px; }
@@ -90,6 +94,5 @@
   .nav { padding-inline: 9px; }
 }
 @media (max-width: 319px) {
-  .logo { width: 24vw; }
   .language picture { display: none; }
 }

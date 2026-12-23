@@ -13,10 +13,11 @@ function revealFocused(event: FocusEvent<HTMLDivElement>) {
   const card = link.getBoundingClientRect();
   if (card.left >= view.left && card.right <= view.right) return;
   const period = track.firstElementChild!.getBoundingClientRect().width;
-  const start = card.left - track.getBoundingClientRect().left;
+  const bounds = track.getBoundingClientRect();
+  const rtl = getComputedStyle(track).direction === "rtl";
+  const start = rtl ? bounds.right - card.right : card.left - bounds.left;
   const offset = Math.min(Math.max(start - (view.width - card.width) / 2, 0), period - 1) / period;
-  const { duration, direction } = animation.effect!.getTiming();
-  animation.currentTime = Math.min(Number(duration) * (direction === "reverse" ? 1 - offset : offset), Number(duration) - 1);
+  animation.currentTime = Number(animation.effect!.getTiming().duration) * offset;
 }
 
 export function CategoryMarquee({ children }: { children: ReactNode }) {
