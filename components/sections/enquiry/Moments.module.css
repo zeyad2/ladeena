@@ -16,15 +16,20 @@
 .item:last-child { margin-inline-end: auto; }
 .item:nth-child(even) { margin-top: 1.625rem; }
 .photo { position: relative; height: 10.25rem; overflow: hidden; border-radius: .75rem; background: #eee2d7; }
+.photo picture { position: absolute; inset: 0; }
 .photo img { object-fit: cover; }
 .photo::after { content: ""; position: absolute; inset: 0; background: #00000033; }
 .photo[data-notched=always], .photo[data-notched=mobile] { height: 10.6875rem; border-radius: 0; background: none; }
 .photo[data-notched=always]::after, .photo[data-notched=mobile]::after { content: none; }
 @media (min-width: 768px) {
-  .strip { gap: 1.5rem; }
-  .item { width: 17.375rem; }
-  .item:nth-child(even) { margin-top: 6rem; }
-  .photo, .photo[data-notched=mobile] { height: 17.5rem; border-radius: 1rem; background: #eee2d7; }
+  .section { margin-top: 0; padding-block: 0 3rem; }
+  .strip { gap: 1.667%; cursor: grab; scroll-snap-type: none; }
+  .item { width: 19.31%; }
+  .item:nth-child(even) { margin-top: 6.667%; }
+  .photo, .photo[data-notched=mobile], .photo[data-notched=always] {
+    height: auto;
+    aspect-ratio: 278 / 280;
+  }
+  .photo, .photo[data-notched=mobile] { border-radius: 1rem; background: #eee2d7; }
   .photo[data-notched=mobile]::after { content: ""; }
-  .photo[data-notched=always] { height: 17.5rem; }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, useState } from "react";
 import serum from "@/public/home/product-serum.png";
 import base from "@/public/product/note-base.jpg";
 import mid from "@/public/product/note-mid.jpg";
@@ -39,12 +39,30 @@ export function Gallery({ locale, art }: Props) {
   const notes = !art && active === notesSlide;
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const dots = useRef<HTMLDivElement>(null);
+  const touch = useRef<number | null>(null);
+
+  function move(direction: "left" | "right") {
+    const step = (direction === "right") === (locale === "en") ? 1 : -1;
+    const next = Math.max(0, Math.min(slides.length - 1, active + step));
+    setActive(next);
+    if (dots.current?.contains(document.activeElement)) (dots.current.children[next] as HTMLElement).focus();
+  }
   return (
-    <div className={styles.gallery} data-cover={Boolean(art)}>
-      <div className={styles.stage}>
-        <ul className={styles.track} style={{ "--i": active } as CSSProperties}>
+    <div className={styles.gallery} data-cover={Boolean(art)} onKeyDown={event => {
+      if (open || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+      event.preventDefault();
+      move(event.key === "ArrowRight" ? "right" : "left");
+    }}>
+      <div className={styles.stage} onTouchStart={event => { touch.current = event.touches.length === 1 ? event.touches[0].clientX : null; }}
+        onTouchEnd={event => {
+          const distance = touch.current === null ? 0 : event.changedTouches[0].clientX - touch.current;
+          touch.current = null;
+          if (Math.abs(distance) > 40) move(distance < 0 ? "right" : "left");
+        }}>
+        <ul className={styles.track}>
           {slides.map(i => (
-            <li key={i} aria-hidden={i !== active}>
+            <li key={i} data-active={i === active} aria-hidden={i !== active}>
               {!art && i === notesSlide ?
                 <Notes locale={locale} /> :
                 <span className={styles.art}>
@@ -58,7 +76,7 @@ export function Gallery({ locale, art }: Props) {
         </button>
       </div>
       {slides.length > 1 &&
-        <div className={styles.dots}>
+        <div ref={dots} className={styles.dots}>
           {slides.map(i => (
             <button key={i} type="button" aria-label={copy.show(i + 1)} aria-current={i === active} onClick={() => setActive(i)} />
           ))}

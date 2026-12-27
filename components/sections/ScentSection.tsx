@@ -9,8 +9,8 @@ export function ScentSection({ locale }: Localized) {
     <section className={`${blocks.section} ${blocks.roomy}`} aria-labelledby="scent-title">
       <div className={blocks.inner}>
         <SectionHeading id="scent-title" lead={ar ? "عطرك" : "Your Scent"} rest={ar ? "على" : "Your"}
-          sticker={ar ? "طريقتك" : "Way"}
-          action={{ href: href("scents"), label: ar ? "اكتشف المزيد" : "Explore More" }} />
+          sticker={ar ? "مزاجك" : "Way"}
+          action={{ href: href("scents"), label: ar ? "اكتشفي المزيد" : "Explore More" }} />
       </div>
       <ScentPanels locale={locale} />
     </section>

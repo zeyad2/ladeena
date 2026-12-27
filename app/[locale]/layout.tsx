@@ -25,10 +25,16 @@ const jakarta = localFont({
   preload: false,
 });
 
-export const metadata: Metadata = {
-  title: "Ladeena | House of Beauty",
-  description: "Discover Ladeena body care, skincare, perfumes and gifts.",
-};
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  return locale === "ar" ? {
+    title: "لادينه | دار الجمال",
+    description: "اكتشفي منتجات لادينه للعناية بالجسم والبشرة والعطور والهدايا.",
+  } : {
+    title: "Ladeena | House of Beauty",
+    description: "Discover Ladeena body care, skincare, perfumes and gifts.",
+  };
+}
 
 export function generateStaticParams() {
   return [{ locale: "en" }, { locale: "ar" }];

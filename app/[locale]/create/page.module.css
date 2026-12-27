@@ -1,0 +1,4 @@
+.intro h1:lang(en) { --sticker-gap: -.17em; --sticker-y: -.08em; }
+.intro h1 > span:lang(ar) { --shift: -.375rem; }
+.intro h1 > span:lang(en) { --shift: 1.2em; }
+@media (max-width: 767px) { .intro:lang(ar) p { max-width: 21.125rem; } }

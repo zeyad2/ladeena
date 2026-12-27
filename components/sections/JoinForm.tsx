@@ -18,9 +18,9 @@ export function JoinForm({ locale, className }: Localized & { className?: string
       setDraft(true);
       window.location.href = contact.email + "?subject=Ladeena%20Girl%20Club&body=" + encodeURIComponent(body);
     }}>
-      <input type="email" name="email" autoComplete="email" placeholder={placeholder}
+      <input dir="auto" type="email" name="email" autoComplete="email" placeholder={placeholder}
         aria-label={placeholder} required maxLength={254} onChange={() => setDraft(false)} />
-      <button type="submit">{ar ? "شارك" : "Join"}</button>
+      <button type="submit">{ar ? "انضمي" : "Join"}</button>
       {draft && <p role="status">{ar ? "أرسلي طلبك إلى Hello@ladeena.com لإكمال التسجيل." : "Send the draft to Hello@ladeena.com to complete your request."}</p>}
     </form>
   );

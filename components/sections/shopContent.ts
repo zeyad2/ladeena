@@ -23,6 +23,8 @@ import scentFresh from "@/public/shop/scent-fresh.jpg";
 import scentOriental from "@/public/shop/scent-oriental.jpg";
 import scentPowdery from "@/public/shop/scent-powdery.jpg";
 import scentSweet from "@/public/shop/scent-sweet.jpg";
+import floralMobile from "@/public/home/scent-floral-fruity.jpg";
+import scrubMobile from "@/public/shop/scrub-mobile.jpg";
 import scrub from "@/public/shop/scrub.png";
 import tanOil from "@/public/shop/tan-oil.jpg";
 import bride from "@/public/routines/bride.jpg";
@@ -40,6 +42,7 @@ export type Tile = {
   id: string;
   label: string;
   image: StaticImageData;
+  mobile?: StaticImageData;
   to: Destination;
   dim?: boolean;
   notched?: boolean;
@@ -58,8 +61,8 @@ const products = [
   ["musk", ["Musk", "مسك"], musk, "perfumes", true],
   ["scrub", ["Scrub", "مقشر"], scrub, "body-care", false, true],
   ["hand-cream", ["Hand Cream", "كريم لليد"], handCream, "body-care", true],
-  ["khamriya", ["Khamriya", "خمر"], khamriya, "perfumes"],
-  ["tan-oil", ["Tan Oil", "زيت التان"], tanOil, "body-care"],
+  ["khamriya", ["Khamriya", "خمرية"], khamriya, "perfumes"],
+  ["tan-oil", ["Tan Oil", "زيت التسمير"], tanOil, "body-care"],
   ["body-lotion", ["Body Lotion", "لوشن للجسم"], bodyLotion, "body-care", true],
   ["body-soap", ["Body Soap", "صابون للجسم"], bodySoap, "body-care"],
   ["body-butter", ["Body Butter", "زبدة الجسم"], bodyButter, "body-care", true],
@@ -75,11 +78,11 @@ const scents = [
 ] as const;
 
 const scentNames = {
-  classic: ["Classic\nFloral", "الزهور\nالكلاسيكية"],
+  classic: ["Classic\nFloral", "زهري\nكلاسيكي"],
   floral: ["Floral\n& Fruity", "زهري\nوفاكهي"],
-  powdery: ["Powdery\n& Clean", "بودرة\nونظيفة"],
-  sweet: ["Sweet &\nWarm", "حلو\nودافئ"],
-  oriental: ["Oriental &\nOud", "شرقي\nو عود"],
+  powdery: ["Powdery\n& Clean", "بودري\nونقي"],
+  sweet: ["Sweet &\nWarm", "حلو ودافئ"],
+  oriental: ["Oriental &\nOud", "شرقي\nوعود"],
   fresh: ["Fresh &\nSummery", "منعش\nوصيفي"],
 } as const;
 
@@ -87,17 +90,17 @@ export function shopTiles(kind: ShopKind, locale: Locale): Tile[] {
   const i = locale === "ar" ? 1 : 0;
   if (kind === "product") {
     return products.map(([id, names, image, to, dim, notched]) =>
-      ({ id, label: names[i], image, to, dim, notched }));
+      ({ id, label: names[i], image, to, dim, notched, mobile: notched ? scrubMobile : undefined }));
   }
   return scents.map(([id, image, dim, notched]) =>
-    ({ id, label: scentNames[id][i], image, to: id, dim, notched }));
+    ({ id, label: scentNames[id][i], image, to: id, dim, notched, mobile: notched ? floralMobile : undefined }));
 }
 
 const routines = [
   { id: "eid", image: eid }, { id: "starter", image: starter, masked: true }, { id: "mum", image: mum, top: true },
   { id: "bride", image: bride, top: true }, { id: "sensitive", image: sensitive },
 ] as const;
-const routineNames = { eid: "تجمعات\nالعيد", starter: "مبتدئ", mum: "أم مشغولة", bride: "عروسة", sensitive: "البشرة\nالحساسة" };
+const routineNames = { eid: "تجمعات\nالعيد", starter: "مبتدئة", mum: "أم مشغولة", bride: "عروس", sensitive: "البشرة\nالحساسة" };
 
 export function routineTiles(locale: Locale): Tile[] {
   const tiles: Tile[] = routines.map(tile =>
@@ -121,10 +124,10 @@ const en = {
 };
 
 const ar: typeof en = {
-  home: "الصفحة الرئيسية", all: "الجميع", giftCard: "بطاقة هدية", crumbs: "مسار التنقل", categories: "الفئات", lead: "تسوق", by: "عبر",
+  home: "الصفحة الرئيسية", all: "الكل", giftCard: "بطاقة هدية", crumbs: "مسار التنقل", categories: "الفئات", lead: "تسوّقي", by: "حسب",
   rest: { product: "المنتج", scent: "الرائحة" },
-  tiles: { product: "تسوق حسب المنتج", scent: "تسوق حسب الرائحة" },
-  results: "المنتجات", filters: "الفلاتر", sort: "ترتيب:", active: "نشيط:", clear: "مسح الكل",
+  tiles: { product: "تسوّقي حسب المنتج", scent: "تسوّقي حسب الرائحة" },
+  results: "المنتجات", filters: "الفلاتر", sort: "ترتيب:", active: "الفلاتر المطبّقة:", clear: "مسح الكل",
   remove: "إزالة الفلتر", view: "العرض", grid: "عرض الشبكة", list: "عرض القائمة",
   filter: { availability: "التوافر", scent: "رائحة", product: "المنتج", price: "نطاق السعر" },
   options: {

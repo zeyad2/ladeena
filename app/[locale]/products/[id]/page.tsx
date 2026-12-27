@@ -29,7 +29,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
       <div className={styles.inner}><ProductInfo locale={locale} /></div>
       <div className={`${styles.inner} ${styles.bundle}`}><Bundle locale={locale} /></div>
       <div id="reviews"><Reviews locale={locale} /></div>
-      <ClubSection locale={locale} />
+      {locale === "en" && <ClubSection locale={locale} />}
       <Related locale={locale} />
     </main>
   );

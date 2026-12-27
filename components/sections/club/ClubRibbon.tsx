@@ -15,20 +15,26 @@ const en: Label[] = [
   ["shipping", "", 1211, 544.1, -22.4], [null, "Free Shipping", 1255.4, 525.9, -22.4],
 ];
 const ar: Label[] = [
-  ["shipping", "", 149, 467.6, -11.8], [null, "الشحن مجانا", 13, 540.6, -26.2],
+  ["shipping", "", 149, 467.6, -11.8], [null, "شحن مجاني", 13, 540.6, -26.2],
   ["gift", "", 515, 570, 36.4], [null, "هديتك", 449.2, 534, 36.3], [null, "مع", 418.4, 514, 27.5], [null, "بطاقتك", 329.7, 471, 25.9],
-  ["installments", "", 839, 669.7, -8.4], [null, "ادفع", 779, 674, .3], [null, "بالتقسيط", 660, 650, 11],
+  ["installments", "", 839, 669.7, -8.4], [null, "ادفعي", 779, 674, .3], [null, "بالتقسيط", 660, 650, 11],
   ["secure", "", 1120, 591.3, -22.1], [null, "دفع آمن", 1027.5, 632, -22.1],
-  ["shipping", "", 1378.5, 482.5, -22.4], [null, "الشحن مجانا", 1238.1, 543.4, -22.4],
+  ["shipping", "", 1378.5, 482.5, -22.4], [null, "شحن مجاني", 1238.1, 543.4, -22.4],
 ];
+
+export const ribbonArt = {
+  viewBox: "0 330 1440 412",
+  pink: "M-114.5 725L142.0 510.8A403 403 0 0 1 602.5 471.5L839.1 608.8A403 403 0 0 0 1240.8 610.4L1650 377.28",
+  black: "M-210 611.5L60.9 462.4A403 403 0 0 1 499.1 494.7L571.3 549.5A403 403 0 0 0 973.7 599.3L1589.5 336",
+};
 
 export function ClubRibbon({ locale }: Localized) {
   const rtl = locale === "ar";
   return (
-    <Reveal className={styles.ribbon}>
-      <svg viewBox="0 330 1440 412" preserveAspectRatio="none" fill="none" direction="ltr" aria-hidden="true">
-        <path className={styles.pink} pathLength={1} d="M-114.5 725L142.0 510.8A403 403 0 0 1 602.5 471.5L839.1 608.8A403 403 0 0 0 1240.8 610.4L1650 377.28" />
-        <path className={styles.black} pathLength={1} d="M-210 611.5L60.9 462.4A403 403 0 0 1 499.1 494.7L571.3 549.5A403 403 0 0 0 973.7 599.3L1589.5 336" />
+    <Reveal replay className={styles.ribbon}>
+      <svg viewBox={ribbonArt.viewBox} preserveAspectRatio="none" fill="none" direction="ltr" aria-hidden="true">
+        <path className={styles.pink} pathLength={1} d={ribbonArt.pink} />
+        <path className={styles.black} pathLength={1} d={ribbonArt.black} />
         <g className={styles.labels}>
           {(rtl ? ar : en).map(([icon, text, x, y, angle], i) => (
             <g key={i} transform={`translate(${x} ${y}) rotate(${angle})`}>

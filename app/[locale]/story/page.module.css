@@ -1,6 +1,6 @@
 .page { display: flex; flex-direction: column; gap: 3rem; padding-bottom: 4rem; background: white; }
 .hero { --hero-text: 20rem; }
-.hero:lang(ar) { --hero-wide: 34rem; }
+.hero:lang(ar) { --hero-wide: 34rem; --hero-text: 100%; }
 .brand {
   display: flex;
   flex-direction: column;
@@ -15,6 +15,9 @@
 .brand h2 { color: black; font-size: 1.75rem; font-weight: 400; }
 .brand h2 > * { display: block; }
 .brand h2 strong > span { font-size: .85em; }
+.brand h2 strong { position: relative; left: var(--shift); }
+.brand:lang(en) { --shift: -.75rem; }
+.brand:lang(ar) { --shift: .5625rem; }
 .brand p { color: var(--color-body); font-size: 1.125rem; }
 .faqs {
   display: flex;
@@ -26,20 +29,32 @@
   color: black;
   text-align: center;
 }
-.faqs h2 { font-size: 1.75rem; font-weight: 700; }
+.faqs > h2 { font-size: 1.75rem; font-weight: 700; }
 .faqs > p { max-width: 34.875rem; margin-block: .75rem 2rem; color: var(--color-body); font-size: 1rem; line-height: normal; }
-.faqs > div { text-align: start; }
+.faqs > :is(div, aside) { width: 100%; text-align: start; }
+.faqs > aside { margin-top: 2rem; }
 @media (max-width: 767px) {
   .page > :nth-child(-n + 3), .products { order: -1; }
+  .page { gap: 2.5rem; padding-bottom: 2.5rem; }
+  .brand { width: min(100% - 2.6875rem, 58.625rem); padding-block: 6.25rem 5.8125rem; }
+  .brand:lang(ar) { padding-block: 9.25rem 9.1875rem; }
+  .brand:lang(ar) p { max-width: 21.5rem; }
+  .faqs > p { max-width: 21.25rem; margin-block: 1rem 3rem; }
+  .faqs:lang(en) { --search-gap: 1.5rem; }
+  .faqs:lang(en) > aside { margin-top: 3rem; }
 }
 @media (min-width: 768px) {
   .page { gap: 0; padding-bottom: 8rem; }
-  .brand { gap: 1.5rem; padding-block: clamp(4rem, 12svh, 7.5rem) clamp(3rem, 12svh, 7.5rem); }
+  .brand { gap: 1.5rem; padding-block: clamp(4rem, 12svh, 8rem); }
   .brand h2 { font-size: clamp(2.25rem, 3.33vw, 3rem); }
   .brand p { font-size: 1.5rem; }
-  .brand h2 strong > span { font-size: .75em; }
-  .faqs { padding-block: 8rem 9rem; }
-  .products { --block: clamp(2rem, 12svh, 7.5rem); }
-  .faqs h2 { font-size: 2.25rem; }
-  .faqs > p { margin-block: 1rem 3rem; font-size: 1.125rem; }
+  .brand h2 strong > span { margin-inline-end: -.25em; font-size: .75em; }
+  .brand h2:lang(en) strong > span { margin-inline-end: -.14em; }
+  .brand:lang(en) { --shift: -.625rem; --sticker-y: -.22em; }
+  .brand:lang(ar) { --shift: .4375rem; --sticker-y: -.33em; }
+  .faqs { padding-block: 10rem 15rem; }
+  .page > .products { --block: clamp(1.5rem, 40svh - 16rem, 8rem); }
+  .faqs > aside { margin-top: 3rem; }
+  .faqs > h2 { font-size: 2.25rem; }
+  .faqs > p { max-width: 34rem; margin-block: 1.5rem 3rem; font-size: 1.125rem; }
 }

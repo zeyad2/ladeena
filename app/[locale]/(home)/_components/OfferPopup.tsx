@@ -24,6 +24,7 @@ export function OfferPopup({ locale }: Localized) {
       }
       sessionStorage.setItem(seen, "true");
       ref.current?.showModal();
+      ref.current?.focus();
     }, 3000);
     return () => clearTimeout(timer);
   }, []);
@@ -31,7 +32,7 @@ export function OfferPopup({ locale }: Localized) {
   const close = () => ref.current?.close();
 
   return (
-    <dialog ref={ref} className={styles.offer} aria-labelledby="offer-title"
+    <dialog ref={ref} tabIndex={-1} className={styles.offer} aria-labelledby="offer-title"
       onClick={event => { if (event.target === event.currentTarget) close(); }}>
       <div className={styles.card}>
         <Image className={styles.ribbon} src={ribbon} alt="" sizes="(max-width: 767px) 90vw, 527px" />

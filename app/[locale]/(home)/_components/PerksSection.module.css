@@ -8,11 +8,15 @@
 }
 .perks li { display: flex; align-items: start; gap: 1rem; }
 .perks img { flex-shrink: 0; width: 2rem; height: 2rem; object-fit: contain; }
-.perks img[src*=shipping] { padding: 5.33px 2.67px; }
 .perks p { display: flex; flex-direction: column; gap: 2px; white-space: pre-line; }
 .perks strong { font-size: 1.25rem; }
 @media (min-width: 768px) {
   .perks { flex-flow: row wrap; justify-content: center; align-items: start; gap: 2rem clamp(2rem, 5vw, 4.5rem); }
   .perks strong { font-size: 1.5rem; }
   .perks p:lang(ar) { white-space: normal; }
+}
+@media (min-width: 1024px) {
+  .perks { flex-wrap: nowrap; gap: clamp(1.25rem, 5vw, 4.5rem); }
+  .perks li { gap: clamp(.625rem, 1.11vw, 1rem); }
+  .perks strong { font-size: clamp(1.0625rem, 1.67vw, 1.5rem); }
 }

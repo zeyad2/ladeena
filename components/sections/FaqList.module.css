@@ -3,15 +3,15 @@
   display: flex;
   align-items: center;
   gap: .5rem;
-  height: 2.75rem;
-  padding-inline: 1.5rem;
+  height: 2.125rem;
+  padding-inline: 1rem;
   border: 1px solid #dbc1bc0f;
   border-radius: 2.6875rem;
   background: #f8efef;
 }
 .search:focus-within { outline: 2px solid black; outline-offset: 2px; }
 .search input { flex: 1; min-width: 0; color: var(--color-body); font-size: 1rem; font-weight: 500; outline: none; }
-.search input::placeholder { color: inherit; opacity: .7; }
+.search input::placeholder { color: inherit; font-size: .875rem; opacity: .6; }
 .group { display: flex; flex-direction: column; gap: 1rem; }
 .group h3 { font-size: 1.125rem; font-weight: 700; }
 .card { border-radius: 2.25rem; background: white; box-shadow: 2px 4px 15px #0000000f; }
@@ -21,25 +21,33 @@
   justify-content: space-between;
   gap: 1.5rem;
   width: 100%;
-  padding: 1.125rem;
+  padding: 1rem 1.125rem;
   border-radius: 2.25rem;
   text-align: start;
   font-size: 1rem;
   line-height: normal;
 }
-.card img { flex-shrink: 0; transition: rotate .3s; }
+.card img { flex-shrink: 0; transition: rotate .3s ease-out; }
 .card[data-open=true] img { rotate: 180deg; }
-.answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+.answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease-out; }
 .card[data-open=true] .answer { grid-template-rows: 1fr; }
 .answer p { overflow: hidden; padding-inline: 1.125rem; font-size: .875rem; line-height: normal; }
-.answer p::after { content: ""; display: block; height: 1.125rem; }
+.answer p:lang(en) { line-height: 1.35; }
+.answer p::before, .answer p::after { content: ""; display: block; height: 1rem; }
+.answer p::before { margin-inline: -1.125rem; border-top: 1px solid #a1a1a1; }
+@media (max-width: 767px) {
+  .search { margin-bottom: var(--search-gap, .5rem); }
+  .search img { width: .9375rem; height: auto; }
+}
 @media (min-width: 768px) {
   .list { gap: 3rem; }
-  .search { width: 22.5rem; height: 2.9375rem; }
-  .search input { font-size: 1.25rem; }
+  .search { width: 22.5rem; height: 2.9375rem; padding-inline: 1.5rem; }
+  .search input, .search input::placeholder { font-size: 1.25rem; }
   .group h3 { font-size: 1.5rem; }
   .card { border-radius: 3rem; }
   .card button { padding: 1.5rem; border-radius: 3rem; font-size: 1.5rem; }
-  .answer p { padding-inline: 1.5rem; font-size: 1.25rem; }
-  .answer p::after { height: 1.5rem; }
+  .answer p { padding-inline: 1.5rem; font-size: 1.5rem; }
+  .answer p:lang(en) { line-height: 1.2; }
+  .answer p::before, .answer p::after { height: 1.5rem; }
+  .answer p::before { margin-inline: -1.5rem; }
 }

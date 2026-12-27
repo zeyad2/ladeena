@@ -14,19 +14,20 @@
 .credit { padding-top: 1rem; color: #55423f; font-size: .75rem; }
 .credit strong { display: block; color: #1f1b1a; font-size: .875rem; }
 .body .action { padding: .55rem 1.0875rem; font-size: .75rem; }
+@media (max-width: 767px) { .body .action:hover { background: var(--color-navy); } }
 .body h2:lang(ar) { white-space: pre-line; }
 @media (max-width: 767px) {
   .head h1 > span:lang(ar) { font-weight: 700; }
   .excerpt:lang(en) { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 }
 @media (min-width: 768px) {
-  .section { gap: 3rem; padding-block: 3.5rem; }
+  .section { gap: clamp(1.25rem, 12svh - 3.75rem, 3rem); padding-block: clamp(1.5rem, 15svh - 4.9rem, 3.5rem); }
   .head { gap: 1.5rem; }
   .head h1 { font-size: 2.25rem; }
-  .head p { max-width: 34.875rem; font-size: 1.125rem; }
+  .head p { max-width: 34rem; font-size: 1.125rem; }
   .article { display: grid; direction: ltr; grid-template-columns: 7fr 5fr; border-radius: 3rem; }
   .media { aspect-ratio: auto; }
-  .body { gap: 1.25rem; min-height: clamp(26rem, 100svh - 20rem, 33.75rem); padding: clamp(1.5rem, 3.33vw, 3rem); }
+  .body { gap: 1.18rem; min-height: clamp(26rem, 100svh - 20rem, 33.75rem); padding: clamp(1.5rem, min(3.33vw, 9svh - 2rem), 3rem) clamp(1.5rem, 3.33vw, 3rem); }
   .body .meta { font-size: 1.125rem; font-weight: 700; }
   .meta span { gap: 6px; }
   .body h2 { padding-top: 4px; font-size: clamp(1.5rem, 2.23vw, 2rem); }

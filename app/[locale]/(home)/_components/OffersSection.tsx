@@ -8,7 +8,7 @@ export function OffersSection({ locale }: Localized) {
   const { href } = site(locale);
   const copy = homeCopy(locale).offers;
   return (
-    <section className={`${home.section} ${home.roomy}`} aria-labelledby="offers-title">
+    <section className={`${home.section} ${home.roomy} ${home.products} ${home.offers}`} aria-labelledby="offers-title">
       <div className={home.inner}>
         <SectionHeading id="offers-title" lead={copy.lead} rest={copy.rest}
           line={1} sticker={copy.by}

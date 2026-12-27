@@ -8,20 +8,7 @@ const en = {
       "Choose your products, personalize your packaging, and let us tie it all together with a bow.",
     ],
   },
-  moments: {
-    label: "Corporate gifting moments",
-    alts: [
-      "Ladeena gift sets in pink boxes",
-      "Two friends carrying Ladeena bags through the snow",
-      "Friends celebrating with Ladeena gift bags",
-      "Clear pouches filled with Ladeena body care",
-      "Stacked Ladeena gift bags",
-    ],
-  },
-  features: [["Multiple Set", "Options"], ["Flexible Budget", "Options"], ["Custom Gift", "Boxes"], ["Custom Branded", "Packaging"]],
   form: {
-    lead: "Let’s", word: "Make", rest: "it happen",
-    text: "Fill in your details and our team will get back to you shortly.",
     type: "Enquiry type", tabs: ["Corporate Gifting", "Partnership"],
     occasion: {
       label: "Occasion", placeholder: "Select your occasion",
@@ -31,12 +18,8 @@ const en = {
       label: "Partnership type", placeholder: "Select your Partnership",
       options: ["Retail", "Hospitality & Spa", "Events", "Collaboration", "Other"],
     },
-    budget: "Budget ( SAR )", company: "Company name",
+    company: "Company name",
     quantity: { label: "Quantity needed", placeholder: "Add gifts quantity needed here" },
-    name: { label: "Full Name", placeholder: "Your Name" },
-    phone: { label: "Phone Number" },
-    email: { label: "Email Address", placeholder: "name@domain.com" },
-    notes: "Additional Notes (Optional)", submit: "Submit",
   },
 };
 
@@ -48,35 +31,18 @@ const ar: typeof en = {
       "اختاري منتجاتكِ، وخصصي تغليفكِ، ودعينا نُضفي لمسةً نهائيةً أنيقةً على كل شيء.",
     ],
   },
-  moments: {
-    label: "لحظات هدايا الشركات",
-    alts: [
-      "مجموعات هدايا لادينه في علب وردية",
-      "صديقتان تحملان أكياس لادينه في الثلج",
-      "صديقتان تحتفلان بأكياس هدايا لادينه",
-      "حقائب شفافة مليئة بمنتجات لادينه للعناية بالجسم",
-      "أكياس هدايا لادينه",
-    ],
-  },
-  features: [["مجموعة متعددة", "خيارات"], ["ميزانية مرنة", "خيارات"], ["هدايا مصممة حسب الطلب"], ["تغليف هدايا مميز"]],
   form: {
-    lead: "هيا بنا", word: "نجعلها", rest: "تتحقق",
-    text: "أدخل بياناتك وسيتواصل معك فريقنا قريباً.",
     type: "نوع الطلب", tabs: ["هدايا الشركات", "الشراكات"],
     occasion: {
-      label: "المناسبة", placeholder: "اختر مناسبتك",
+      label: "المناسبة", placeholder: "اختاري مناسبتكِ",
       options: ["يوم المرأة العالمي", "عيد الأم", "عيد الميلاد", "رأس السنة", "رمضان", "العيد", "أخرى"],
     },
     partnership: {
-      label: "نوع الشراكة", placeholder: "اختر نوع الشراكة",
+      label: "نوع الشراكة", placeholder: "اختاري نوع الشراكة",
       options: ["البيع بالتجزئة", "الفنادق والمنتجعات", "الفعاليات", "التعاون", "أخرى"],
     },
-    budget: "الميزانية (بالريال السعودي)", company: "اسم الشركة",
-    quantity: { label: "العدد المطلوب", placeholder: "ادخل العدد المطلوب للهداية" },
-    name: { label: "الاسم الكامل", placeholder: "اسمك" },
-    phone: { label: "رقم التليفون" },
-    email: { label: "عنوان البريد الإلكتروني", placeholder: "name@domain.com" },
-    notes: "ملاحظات إضافية (اختياري)", submit: "قدم الطلب",
+    company: "اسم الشركة",
+    quantity: { label: "العدد المطلوب", placeholder: "أدخلي عدد الهدايا المطلوب" },
   },
 };
 

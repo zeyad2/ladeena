@@ -1,7 +1,8 @@
 .offers { display: flex; gap: .45rem; padding: 1.16rem 2rem; align-items: center; }
-.offers img { rotate: -45deg; transition: translate .2s; }
+.offers img { rotate: -45deg; transition: translate .3s ease-out; }
 .offers:dir(rtl) img { rotate: -135deg; scale: 1 -1; }
-.offers:hover img { translate: 2px -2px; }
+.offers:hover img { translate: 10px 0; }
+.offers:dir(rtl):hover img { translate: -10px 0; }
 @media (max-width: 767px) {
   .offers { padding: 1.1rem min(2rem, 6vw); }
   .offers img { width: 18px; }

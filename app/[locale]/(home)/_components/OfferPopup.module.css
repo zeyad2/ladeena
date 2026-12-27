@@ -7,9 +7,10 @@
   border: 0;
   background: none;
   color: white;
+  outline: none;
 }
 .offer[open] { display: grid; place-items: center; animation: appear .3s ease-out; }
-.offer::backdrop { background: #02020299; backdrop-filter: blur(6px); }
+.offer::backdrop { background: #02020299; backdrop-filter: blur(4px); }
 @keyframes appear { from { opacity: 0; } }
 .card {
   position: relative;
@@ -40,15 +41,18 @@
   font-size: max(.75rem, 3.486cqw);
   line-height: 1.15;
   white-space: nowrap;
-  transition: background .2s;
+  transition: background .3s ease-out;
 }
 .code:lang(en) { font-family: Arial, sans-serif; }
 .code:hover { background: #353535; }
-.dismiss { position: absolute; bottom: max(1.25rem, 2.3svh); padding: .25rem 1rem; color: #ffffffb3; font-size: 1rem; font-weight: 500; text-decoration: underline; text-underline-position: from-font; }
-.dismiss:hover { color: white; }
-.close { position: absolute; top: .75rem; inset-inline-end: .5rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; filter: brightness(0) invert(1); }
+.dismiss { position: absolute; bottom: max(1.25rem, 2.3svh); padding: .25rem 1rem; color: #ffffff99; font-size: 1rem; font-weight: 500; text-decoration: underline; text-underline-position: from-font; }
+.dismiss:is(:hover, :focus-visible) { color: white; }
+.close { position: absolute; top: .5rem; inset-inline-end: .5rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; filter: brightness(0) invert(1); }
 @media (min-width: 768px) {
+  .offer::backdrop { backdrop-filter: blur(2px); }
   .card { border-radius: 1.5rem; }
-  .dismiss { font-size: 1.5rem; }
+  .code:hover { background: var(--color-coral); }
+  .dismiss { bottom: 1.75rem; font-size: 1.5rem; }
   .close { top: 2rem; inset-inline-end: 2rem; }
+  .close img { width: 2.5rem; height: 2.5rem; }
 }

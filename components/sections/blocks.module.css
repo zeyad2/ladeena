@@ -23,6 +23,8 @@
 .rail:focus-visible { outline-offset: -3px; }
 @media (min-width: 768px) {
   .section { --block: clamp(2rem, 10svh - 1rem, 5rem); }
+  .offers:lang(ar) { --word-gap: .29em; }
+  .products { --block: clamp(1.5rem, 22svh - 7.4rem, 5rem); --row-gap: clamp(1.25rem, 16svh - 6rem, 3rem); --art: clamp(9rem, 68.6svh - 16rem, 15.875rem); }
   :is(.section, .roomy) > * + * { margin-top: clamp(1.5rem, 3.33vw, 3rem); }
   .rail { padding-inline: max(var(--gutter), (100% - 90rem) / 2); scroll-padding-inline: max(var(--gutter), (100% - 90rem) / 2); }
 }

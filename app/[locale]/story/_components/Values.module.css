@@ -31,6 +31,8 @@
 .section li::after { content: ""; position: absolute; inset: 0; z-index: -1; background: #0003; }
 .section li:is(:nth-child(2), :nth-child(5)) { border-radius: 0; mask: url(/home/tile-mask.png) center / 100% 100%; }
 @media (max-width: 767px) {
+  .section { gap: 1.5rem; }
+  .section:lang(ar) { gap: 3.75rem; }
   .section ul { position: relative; height: 32.75rem; }
   .section li { position: absolute; width: calc(50% - .5rem); }
   .section li:nth-child(odd) { inset-inline-start: 0; }
@@ -43,6 +45,7 @@
 }
 @media (min-width: 768px) {
   .section { gap: clamp(1.5rem, 4svh, 3rem); padding-block: clamp(2rem, 8svh, 5rem); }
+  .section:lang(ar) { gap: clamp(1.5rem, 9svh, 6rem); }
   .section h2 { font-size: 2.25rem; }
   .section h2 span:lang(en) { font-style: normal; }
   .section ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.75rem, 1.67vw, 1.5rem); }

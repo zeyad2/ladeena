@@ -8,7 +8,7 @@ import styles from "./ProductInfo.module.css";
 
 export function ProductInfo({ locale, about }: Localized & { about?: boolean }) {
   const all = productCopy(locale);
-  const copy = about ? { ...all.info, tabs: [all.giftCard.about] } : all.info;
+  const copy = about ? { ...all.info, text: all.giftCard.description, tabs: [all.giftCard.about] } : all.info;
   const { href } = site(locale);
   const id = useId();
   const [active, setActive] = useState(0);

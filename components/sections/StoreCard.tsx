@@ -17,13 +17,13 @@ const text = {
   },
 };
 
-export function StoreCard({ locale }: Localized) {
+export function StoreCard({ locale, small = false }: Localized & { small?: boolean }) {
   const copy = text[locale];
   const i = locale === "ar" ? 1 : 0;
   const [chosen, setChosen] = useState("");
   const store = stores.find(([name]) => name === chosen);
   return (
-    <div className={styles.card}>
+    <div className={styles.card} data-small={small}>
       <div className={styles.head}>
         <h2>{copy.title}</h2>
         <p>{copy.branches}</p>

@@ -24,7 +24,7 @@ export default async function BlogPage({ params }: PageProps<"/[locale]/blogs/[s
       <Breadcrumbs locale={locale} trail={[{ href: site(locale).href("blogs"), label: copy.crumb }]} current={copy.article} className={styles.crumbs} />
       <article>
         <ArticleHeader locale={locale} post={post} />
-        <ArticleBody sections={articleSections(locale)} />
+        <ArticleBody sections={articleSections(locale, post.slug)} />
       </article>
       <RelatedBlogs locale={locale} />
     </main>

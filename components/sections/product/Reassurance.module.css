@@ -2,7 +2,7 @@
 .trust > ul { display: flex; flex-direction: column; gap: 7px; width: min(100%, 24.75rem); list-style: none; font-size: .875rem; line-height: 1.375rem; }
 .trust > ul li { display: flex; align-items: center; gap: .5rem; }
 .trust > ul li.delivery { justify-content: center; gap: 7px; font-size: 1rem; line-height: normal; }
-.trust li:not(.delivery):lang(ar) { font-weight: 700; }
+.trust li:not(.delivery):lang(ar) { font-weight: 700; line-height: normal; }
 .trust img { flex-shrink: 0; }
 .trust strong { font-weight: 700; }
 .payments {
@@ -58,10 +58,14 @@
   background: #fefbfa;
   line-height: normal;
 }
+.store li:lang(ar) { padding-block: 8px; }
 .store li div { display: flex; flex-direction: column; gap: 2px; padding-bottom: 2.5px; font-size: .875rem; }
 .store li strong { font-size: 1rem; }
-.store li a { display: grid; place-items: center; flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 1.875rem; background: black; filter: drop-shadow(0 1px 1px #0000000d); transition: background .2s; }
-@media (max-width: 767px) { .store li a img { width: 1.091rem; height: auto; } }
+.store li a { display: grid; place-items: center; flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 1.875rem; background: black; filter: drop-shadow(0 1px 1px #0000000d); transition: background .3s ease-out; }
+@media (max-width: 767px) {
+  .store { margin-inline-end: .5rem; }
+  .store li a img { width: 1.091rem; height: auto; }
+}
 .store li a:hover { background: #353535; }
 @media (min-width: 768px) {
   .trust > ul { width: min(100%, 30rem); font-size: 1rem; line-height: normal; }
@@ -69,6 +73,9 @@
   .payments { gap: 1.25rem; height: 6.8075rem; padding: 1.25rem; font-size: 1rem; }
   .payments .logos { width: min(26.746rem, 100%); }
   .store { padding: 1.5rem; }
+  .store header p:lang(ar) { font-weight: 700; }
+  .store header strong:lang(ar) { display: inline-block; margin-bottom: 1rem; }
+  .store li:lang(ar) { padding-block: 10px; }
   .store li { padding-block: 11px; background: #fcf1ef4d; }
   .store li a { width: 2.75rem; height: 2.75rem; }
 }

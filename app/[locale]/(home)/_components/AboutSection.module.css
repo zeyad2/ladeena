@@ -10,12 +10,14 @@
 }
 .photo img { object-fit: cover; object-position: 50% 61%; }
 @media (max-width: 767px) and (orientation: portrait) {
-  .photo img { scale: 1.206; transform-origin: 30% 84%; }
+  .photo img { scale: 1.206; transform-origin: 23.5% 84%; }
 }
 @media (min-width: 768px) {
   .about { flex-direction: row; gap: 3rem; }
   .about > * { flex: 1 1 0; min-width: 0; }
   .copy > div > div { gap: 1.5rem; }
   .copy { justify-content: space-between; }
+  .copy:lang(en) { --sticker-y: -.19em; }
+  .copy:lang(ar) { --word-gap: .04em; }
   .photo { height: clamp(20rem, 100svh - 2 * var(--block), 33.75rem); }
 }

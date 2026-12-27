@@ -1,0 +1,24 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: min(100% - 3rem, 80rem);
+  margin-inline: auto;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  background: white;
+}
+.head { display: flex; flex-direction: column; gap: 1.182rem; }
+.head h2 { display: flex; flex-direction: column; color: black; font-size: 1.5rem; line-height: normal; }
+.head h2 strong { white-space: nowrap; }
+.head h2 > span { font-weight: 400; }
+.head p { max-width: 19rem; color: var(--color-body); font-size: .875rem; line-height: normal; }
+.form { display: flex; flex-direction: column; align-items: flex-start; gap: 1.182rem; }
+@media (min-width: 768px) {
+  .section { gap: 3rem; width: min(100% - 2 * var(--gutter), 80rem); padding: 8rem 3rem; border-radius: 2.25rem; }
+  .head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+  .head h2 { flex-shrink: 0; font-size: 2.25rem; }
+  .head p { flex: 0 1 24rem; max-width: none; font-size: 1.125rem; }
+  .form { gap: 2rem; }
+  .form > button { margin-top: -.9rem; }
+}

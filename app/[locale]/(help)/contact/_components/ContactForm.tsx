@@ -8,13 +8,13 @@ import styles from "./ContactForm.module.css";
 const text = {
   en: {
     name: "Full Name", nameHint: "e.g. Ahmed Mahmoud", phone: "Mobile Number", email: "Email Address", message: "Your Message",
-    hint: "Provide any helpful details regarding your inquiry or National ID if referencing an existing account...",
+    hint: "Include the details of your enquiry and your order number, if available.",
     submit: "Submit", thanks: "Our team will get back to you shortly.",
   },
   ar: {
-    name: "الاسم الكامل", nameHint: "مثال: أحمد محمود", phone: "رقم الهاتف المحمول", email: "عنوان البريد الإلكتروني", message: "رسالتك",
-    hint: "يرجى تقديم أي تفاصيل مفيدة تتعلق باستفسارك أو برقم الهوية الوطنية إذا كنت تشير إلى حساب موجود...",
-    submit: "قدم الطلب", thanks: "سيتواصل معك فريقنا قريباً.",
+    name: "الاسم الكامل", nameHint: "مثال: أحمد محمود", phone: "رقم الجوال", email: "عنوان البريد الإلكتروني", message: "رسالتك",
+    hint: "اكتبي تفاصيل استفساركِ ورقم الطلب إن وُجد…",
+    submit: "إرسال الطلب", thanks: "سيتواصل معك فريقنا قريباً.",
   },
 };
 

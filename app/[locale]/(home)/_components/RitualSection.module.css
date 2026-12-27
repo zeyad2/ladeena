@@ -8,19 +8,30 @@
 }
 .steps li {
   position: relative;
-  height: 17.5rem;
+  aspect-ratio: 163 / 280;
+  width: 100%;
+  max-height: 28.75rem;
   overflow: hidden;
   border-radius: .75rem;
   background: #eee2d7;
 }
 .steps li:nth-child(even) { translate: 0 1.625rem; }
-/* Each card crops one quadrant of the 2x2 video, using Figma's crop values. */
-.art { position: absolute; width: 205.49%; height: 239.83%; max-width: none; left: -2.77%; top: -17.08%; }
-.steps li[data-step="1"] .art { left: -105.52%; }
-.steps li[data-step="2"] .art { left: -2.74%; top: -119.99%; }
-.steps li[data-step="3"] .art { left: -102.73%; top: -119.99%; }
+/* The 640×1138 clip and poster share a 2×2 grid. Anchor each crop at
+   the centre seam so the numbered captions stay inside short cards. */
+.steps .art {
+  position: absolute;
+  inset: auto auto 0 -2.77%;
+  width: 205.49%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 640 / 1138;
+  margin-bottom: -187%;
+}
+.steps li[data-step="1"] .art { left: -105.49%; }
+.steps li[data-step="3"] .art { left: -102.75%; }
+.steps li:is([data-step="2"], [data-step="3"]) .art { inset-block: 0 auto; margin-block: -182.8% 0; }
 @media (min-width: 768px) {
   .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin-top: 3rem; padding-block: 2.25rem 0; }
-  .steps li { height: clamp(18rem, 32vw, 28.75rem); border-radius: 1.5rem; }
+  .steps li { height: clamp(12rem, min(32vw, 100svh - 2 * var(--block) - 17.5rem), 28.75rem); border-radius: 1.5rem; }
   .steps li:nth-child(even) { translate: 0 -2.25rem; }
 }

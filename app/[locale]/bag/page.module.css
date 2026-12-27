@@ -1,0 +1,12 @@
+.page { padding: .375rem 0 3rem; background: white; }
+.inner { width: min(100% - 2 * var(--gutter), 90rem); margin: 1.5rem auto 2.5rem; color: black; line-height: normal; }
+.title { margin-block: 1.75rem 1.25rem; font-size: 1.5rem; }
+@media (min-width: 768px) {
+  .page { padding: 1rem 0 5rem; }
+  .inner { margin: 2rem auto 3rem; }
+  .title { margin-block: clamp(1.25rem, 5svh, 3rem) clamp(1rem, 3svh, 2rem); font-size: 2.25rem; }
+}
+@media (min-width: 60rem) and (max-height: 45rem) {
+  .inner { margin-top: 1rem; }
+  .title { margin-block: .75rem; }
+}

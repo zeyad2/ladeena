@@ -17,7 +17,7 @@ export function Hero({ locale, id, title, text, tone = "even", children }: Props
   return (
     <section className={styles.hero} aria-labelledby={id}>
       <div className={styles.photo}>
-        <Image src={hero} alt="" preload sizes="(max-width: 767px) 300svh, 180vw" />
+        <Image src={hero} alt="" preload quality={90} sizes="(max-width: 767px) and (orientation: portrait) 310svh, 180vw" />
       </div>
       <Navbar locale={locale} overlay />
       <div className={styles.copy} data-tone={tone}>

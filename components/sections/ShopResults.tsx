@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { site, type Localized } from "@/components/site";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { giftCards, initialFilter, shopCopy, shopTiles, type ResultsKind } from "./shopContent";
@@ -27,7 +27,7 @@ const cards = {
 
 type FilterKey = "availability" | "scent" | "product" | "price";
 
-const filterOrder: FilterKey[] = ["availability", "scent", "product", "price"];
+const filterOrder: FilterKey[] = ["availability", "product", "scent", "price"];
 const pills: Record<ResultsKind, FilterKey[]> = {
   product: ["availability", "scent", "price"],
   scent: ["availability", "product", "price"],
@@ -38,6 +38,7 @@ const pills: Record<ResultsKind, FilterKey[]> = {
 export function ShopResults({ locale, kind }: Localized & { kind: ResultsKind }) {
   const copy = shopCopy(locale);
   const panel = useId();
+  const row = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [list, setList] = useState(false);
   const [chosen, setChosen] = useState<Partial<Record<FilterKey, number>>>(initialFilter[kind]);
@@ -46,6 +47,15 @@ export function ShopResults({ locale, kind }: Localized & { kind: ResultsKind })
     product: shopTiles("product", locale).map(tile => tile.label),
   };
   const active = filterOrder.flatMap(key => chosen[key] === undefined ? [] : [{ key, text: options[key][chosen[key]] }]);
+
+  useEffect(() => {
+    if (!open) return;
+    function outside(event: PointerEvent) {
+      if (!row.current?.contains(event.target as Node)) setOpen(false);
+    }
+    addEventListener("pointerdown", outside);
+    return () => removeEventListener("pointerdown", outside);
+  }, [open]);
 
   function choose(key: FilterKey, value: string) {
     setChosen(current => {
@@ -60,7 +70,11 @@ export function ShopResults({ locale, kind }: Localized & { kind: ResultsKind })
     <section className={styles.results} aria-label={copy.results}>
       <div className={styles.bar}>
         <div className={styles.inner}>
-          <div className={styles.row}>
+          <div ref={row} className={styles.row} onKeyDown={event => {
+            if (event.key !== "Escape" || !open) return;
+            setOpen(false);
+            row.current?.querySelector("button")?.focus();
+          }}>
             <button type="button" className={`${styles.pill} ${styles.filters}`} aria-expanded={open}
               aria-controls={panel} aria-label={copy.filters} onClick={() => setOpen(value => !value)}>
               <Image src="/shop/filter.svg" width={13.5} height={13.5} alt="" />
@@ -68,8 +82,8 @@ export function ShopResults({ locale, kind }: Localized & { kind: ResultsKind })
               {active.length > 0 && <span className={styles.badge}>{active.length}</span>}
             </button>
             <div id={panel} className={styles.panel} data-open={open}>
-              {pills[kind].map(key => (
-                <label key={key} className={styles.pill}>
+              {filterOrder.map(key => (
+                <label key={key} className={styles.pill} data-mobile-only={!pills[kind].includes(key)}>
                   {copy.filter[key]}
                   <Image src="/shop/chevron-small.svg" width={7} height={4.317} alt="" />
                   <select aria-label={copy.filter[key]} value={chosen[key]?.toString() ?? ""}
@@ -81,7 +95,7 @@ export function ShopResults({ locale, kind }: Localized & { kind: ResultsKind })
               ))}
               <label className={styles.sort}>
                 <span>{copy.sort}</span>
-                <select defaultValue="0">
+                <select defaultValue="0" aria-label={copy.sort}>
                   {copy.sortOptions.map((option, i) => <option key={option} value={i}>{option}</option>)}
                 </select>
               </label>
@@ -115,11 +129,11 @@ export function ShopResults({ locale, kind }: Localized & { kind: ResultsKind })
           giftCards.map(([value, image]) => (
             <li key={value}>
               <ProductCard locale={locale} href={`${site(locale).href("gift-cards")}/${value}`}
-                art={{ image, alt: `${copy.giftCard} ${value} SAR` }} />
+                art={{ image, value, alt: `${copy.giftCard} ${value} SAR` }} />
             </li>
           )) :
           cards[kind].map(([tag, sizes], i) => (
-            <li key={i}><ProductCard locale={locale} tag={tag} sizes={sizes} /></li>
+            <li key={i} data-repeat={i >= 6}><ProductCard locale={locale} tag={tag} sizes={sizes} /></li>
           ))}
       </ul>
     </section>

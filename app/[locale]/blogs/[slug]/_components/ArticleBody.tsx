@@ -6,7 +6,7 @@ export function ArticleBody({ sections }: { sections: Section[] }) {
     <div className={styles.body}>
       {sections.map((section, i) => (
         <section key={i}>
-          <p className={styles.kicker}>{section.kicker[0]} • {section.kicker[1]}</p>
+          <p className={styles.kicker}>{section.kicker[0]} <span>•</span> {section.kicker[1]}</p>
           <h2>{section.title}</h2>
           {section.paragraphs.map((text, j) => <p key={j}>{text}</p>)}
           {section.points &&

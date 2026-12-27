@@ -4,14 +4,22 @@
 .title { padding-inline: 1rem; text-align: center; font-size: 1.5rem; line-height: normal; color: black; }
 .title strong, .rest { display: block; }
 .rest { font-weight: 400; }
+.title:not(.upright) strong, .upright .rest { position: relative; inset-inline-start: 1rem; }
+.title:not(.upright) strong:lang(ar) { inset-inline-start: .8125rem; }
 .upright .rest { font-style: normal; }
 .by { display: inline-block; }
 .card > :last-child { width: 100%; margin-inline: auto; }
+.card:has(h1):lang(ar) { gap: 3.875rem; }
 @media (min-width: 768px) {
   .page { padding-top: 1rem; }
-  .intro { padding-block: 3rem; }
-  .card { gap: 3rem; }
+  .intro, .card { padding-block: clamp(1.25rem, 12svh - 3.75rem, 3rem); }
+  .card { gap: min(3rem, 7svh - .9rem); }
+  .card:has(h1):lang(ar) { gap: min(6rem, 14svh - 1.8rem); }
+  .upright .rest:lang(ar) { font-weight: 700; }
+  .title.upright { font-size: clamp(1.75rem, 2.5vw, 2.25rem); line-height: 1.36; }
   .title { padding: 0; font-size: clamp(1.75rem, 2.78vw, 2.5rem); line-height: 1.2; }
   .title:not(.upright) .rest:lang(en) { font-style: italic; }
+  .title:not(.upright) strong:lang(en) { inset-inline-start: 1.1875rem; }
+  .upright:lang(en) { --sticker-gap: -.2em; }
   .by { font-size: .9em; }
 }

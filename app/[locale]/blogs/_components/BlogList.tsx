@@ -19,7 +19,7 @@ export function BlogList({ locale }: Localized) {
       </div>
       <ul className={styles.grid} aria-live="polite">
         {listing.map((item, i) => (!topic || item.topic === topic) &&
-          <li key={i}><BlogCard locale={locale} slug={item.slug} /></li>)}
+          <li key={i} data-repeat={i >= topics.length}><BlogCard locale={locale} slug={item.slug} /></li>)}
       </ul>
     </section>
   );

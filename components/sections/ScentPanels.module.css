@@ -6,12 +6,17 @@
   flex-direction: column-reverse;
   gap: var(--gap);
 }
-.panels li { height: var(--closed); transition: height .9s cubic-bezier(.3, .9, .3, 1), flex-grow .9s cubic-bezier(.3, .9, .3, 1); }
+.panels li { height: var(--closed); transition: height var(--gentle), flex-grow var(--gentle); }
 .panels li[data-active=true] { height: var(--open); }
 .panels a { position: relative; isolation: isolate; display: block; height: 100%; overflow: hidden; color: white; }
-.panels a::after { content: ""; position: absolute; inset: 0; z-index: -1; background: #0006; }
-.panels a > img:first-child { z-index: -2; object-fit: cover; }
-.panels span {
+.panels a::after { content: ""; position: absolute; inset: 0; z-index: -1; background: #0006; transition: background var(--gentle); }
+.panels li:lang(ar):not([data-active=true]) a::after { background: #0003; }
+.panels a > img:first-child { z-index: -2; }
+.panels img:not(.arrow) { object-fit: cover; }
+@media (max-width: 767px) { .panels li:last-child a > img:first-child { object-position: 50% 29.3%; } }
+.settled { position: absolute; z-index: -2; top: 50%; left: 50%; width: 100%; height: var(--open); translate: -50% -50%; opacity: 0; transition: opacity 1.02s ease-in-out; }
+.panels [data-active=true] .settled { opacity: 1; }
+.name {
   position: absolute;
   inset-inline-start: 1.25rem;
   bottom: 1.25rem;
@@ -22,16 +27,20 @@
 }
 .arrow { position: absolute; top: .6875rem; inset-inline-end: .6875rem; width: 2rem; rotate: 45deg; }
 .arrow:dir(rtl) { rotate: -45deg; }
-.panels :is(span, .arrow) { opacity: 0; transition: opacity .3s; }
-.panels [data-active=true] :is(span, .arrow) { opacity: 1; transition-delay: .35s; }
+.panels :is(.name, .arrow) { opacity: 0; transition: opacity .3s; }
+.panels [data-active=true] :is(.name, .arrow) { opacity: 1; transition-delay: .35s; }
 @media (min-width: 768px) {
   .panels {
     --gap: 9px;
+    --closed: max(3.5rem, 8.82cqw);
+    --open: calc(100cqw - 5 * (var(--closed) + var(--gap)));
+    container-type: inline-size;
     flex-direction: row;
     height: clamp(10rem, 100svh - 2 * var(--block) - 10.5rem, 33.75rem);
   }
   .panels li { flex: 0 0 max(3.5rem, 8.82%); height: auto; }
+  .settled { width: var(--open); height: 100%; }
   .panels li[data-active=true] { flex-grow: 1; height: auto; }
-  .panels span { inset-inline-start: 2.25rem; bottom: 1.75rem; font-size: clamp(1.75rem, 2.5vw, 2.25rem); }
-  .arrow { top: .7rem; inset-inline-end: .7rem; width: 3.5rem; }
+  .name { inset-inline-start: 2.25rem; bottom: 1.75rem; font-size: clamp(1.75rem, 2.5vw, 2.25rem); }
+  .panels .arrow { top: .7rem; inset-inline: calc(var(--open) - 4.2rem) auto; width: 3.5rem; max-width: none; opacity: 1; }
 }

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import blocks from "@/components/sections/blocks.module.css";
+import { ContactInfo } from "@/components/sections/ContactInfo";
 import { faqCopy } from "@/components/sections/faqContent";
 import { FaqList } from "@/components/sections/FaqList";
 import { Hero } from "@/components/sections/Hero";
@@ -30,7 +31,7 @@ export default async function StoryPage({ params }: PageProps<"/[locale]/story">
       </section>
       <Values locale={locale} />
       <Purpose locale={locale} />
-      <section className={`${blocks.section} ${blocks.roomy} ${styles.products}`} aria-labelledby="story-products">
+      <section className={`${blocks.section} ${blocks.roomy} ${blocks.products} ${styles.products}`} aria-labelledby="story-products">
         <div className={blocks.inner}>
           <SectionHeading id="story-products" lead={copy.products.lead} rest={copy.products.rest} line={1}
             sticker={copy.products.sticker} action={{ href: site(locale).href("shop"), label: copy.products.action }} />
@@ -42,8 +43,9 @@ export default async function StoryPage({ params }: PageProps<"/[locale]/story">
         <h2 id="story-faqs">{faqs.title}</h2>
         <p>{faqs.text}</p>
         <FaqList locale={locale} />
+        <ContactInfo locale={locale} />
       </section>
-      <div className={blocks.inner}><StoreCard locale={locale} /></div>
+      <div className={blocks.inner}><StoreCard locale={locale} small /></div>
     </main>
   );
 }

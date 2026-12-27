@@ -5,5 +5,15 @@
 @media (min-width: 768px) {
   .features { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 2rem 4.5rem; padding: 5rem var(--gutter); }
   .features p { font-size: 1.5rem; }
+  .features li:not(:first-child):lang(en) { padding-inline-end: .4375rem; }
   .features p span { display: block; }
+}
+@media (768px <= width < 1024px) { .features { max-width: 46rem; margin-inline: auto; } }
+@media (max-width: 767px) {
+  .features p:lang(ar) { max-width: 13.5rem; }
+  .features li:nth-child(3) p:lang(ar) { max-width: 11.25rem; }
+}
+@media (min-width: 1024px) {
+  .features { flex-wrap: nowrap; gap: clamp(1.5rem, 5vw, 4.5rem); }
+  .features p { font-size: clamp(1.125rem, 1.67vw, 1.5rem); }
 }

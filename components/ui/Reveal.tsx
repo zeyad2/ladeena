@@ -1,21 +1,34 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 
-export function Reveal({ className, children }: { className: string; children: ReactNode }) {
+export function Reveal({ className, replay = false, children }: { className: string; replay?: boolean; children: ReactNode }) {
   const panel = useRef<HTMLDivElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = panel.current;
-    if (!node || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (node.getBoundingClientRect().top < innerHeight * .6) return;
-    node.dataset.state = "waiting";
+    if (!node) return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      node.dataset.state = "playing";
+      if (entry.intersectionRatio >= .45) {
+        node.dataset.state = "playing";
+        if (!replay) observer.disconnect();
+      } else if (!entry.isIntersecting) node.dataset.state = "waiting";
+    }, { threshold: [0, .45] });
+    const update = () => {
       observer.disconnect();
-    }, { threshold: .45 });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+      if (motion.matches) {
+        delete node.dataset.state;
+        return;
+      }
+      node.dataset.state = "waiting";
+      observer.observe(node);
+    };
+    update();
+    motion.addEventListener("change", update);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", update);
+    };
+  }, [replay]);
   return <div ref={panel} className={className}>{children}</div>;
 }

@@ -2,11 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useId, type ReactNode, type RefObject } from "react";
+import { useId, useRef, type ReactNode, type RefObject } from "react";
 import { site, type Localized } from "@/components/site";
+import { CountrySelect } from "./CountrySelect";
 import styles from "./Form.module.css";
-
-const dialCodes = ["+966", "+971", "+965", "+973", "+974", "+968", "+20"];
 
 export function Fields({ children }: { children: ReactNode }) {
   return <div className={styles.fields}>{children}</div>;
@@ -23,13 +22,12 @@ export function Field({ label, required, wide, children }: { label: string; requ
 
 export function PhoneField({ locale, label, placeholder }: Localized & { label: string; placeholder?: string }) {
   const id = useId();
+  const box = useRef<HTMLDivElement>(null);
   return (
     <div className={styles.field}>
       <label htmlFor={id}>{label} <span className={styles.required} aria-hidden>*</span></label>
-      <div className={styles.phone}>
-        <select name="dial" aria-label={locale === "ar" ? "رمز الدولة" : "Country code"} defaultValue={dialCodes[0]}>
-          {dialCodes.map(code => <option key={code} value={code}>{`\u2066${code}\u2069`}</option>)}
-        </select>
+      <div ref={box} className={styles.phone}>
+        <CountrySelect locale={locale} anchor={box} />
         <input id={id} name="phone" type="tel" dir="ltr" autoComplete="tel-national" inputMode="tel" required placeholder={placeholder} />
       </div>
     </div>

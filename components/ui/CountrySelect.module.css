@@ -1,0 +1,38 @@
+.trigger { display: flex; flex: none; align-items: center; align-self: stretch; gap: .5rem; padding-inline-end: .625rem; font-variant-numeric: tabular-nums; }
+.trigger svg { width: .6875rem; transition: rotate .2s ease-out; }
+.trigger[data-popup-open] svg { rotate: 180deg; }
+.flag { flex: none; width: 1.5em; aspect-ratio: 3 / 2; border-radius: .1875rem; background: center / cover; box-shadow: inset 0 0 0 1px #0000001a; }
+.positioner { z-index: 5; }
+.popup {
+  display: flex;
+  flex-direction: column;
+  width: clamp(min(17rem, var(--available-width)), var(--anchor-width), 26rem);
+  max-height: min(22rem, var(--available-height));
+  overflow: hidden;
+  border: 1px solid #dbdbdb;
+  border-radius: 1.25rem;
+  background: white;
+  box-shadow: 0 .75rem 2rem #0000001f;
+  color: black;
+  font-size: 1rem;
+  transform-origin: var(--transform-origin);
+  transition: opacity .15s ease-out, scale .15s ease-out;
+}
+.popup:is([data-starting-style], [data-ending-style]) { opacity: 0; scale: .98; }
+.popup:focus { outline: none; }
+.search { display: flex; flex: none; align-items: center; gap: .625rem; padding-inline: 1rem; border-bottom: 1px solid #ececec; color: var(--color-body); }
+.search svg { flex: none; }
+.search input { flex: 1; min-width: 0; height: 3rem; background: none; color: black; outline: none; }
+.search ::placeholder { color: var(--color-body); opacity: 1; }
+.search:focus-within { border-color: var(--color-coral); }
+.list { flex: 1; min-height: 0; padding: .375rem; overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: .375rem; scrollbar-width: thin; }
+.list:empty, .empty:empty { display: none; }
+.heading { padding: .625rem .75rem .375rem; color: var(--color-body); font-size: .8125rem; }
+.item { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; padding: .375rem .75rem; border-radius: .75rem; cursor: pointer; }
+.item[data-highlighted] { background: #f8efef; }
+.item[data-selected] { background: var(--color-petal); font-weight: 700; }
+.item:focus { outline: none; }
+.name { flex: 1; min-width: 0; }
+.dial { flex: none; color: var(--color-body); font-variant-numeric: tabular-nums; }
+.empty { padding: 1.5rem 1rem; color: var(--color-body); text-align: center; }
+@media (max-height: 30rem) { .search input { height: 2.5rem; } }

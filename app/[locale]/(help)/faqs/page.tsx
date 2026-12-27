@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { faqCopy } from "@/components/sections/faqContent";
 import { FaqList } from "@/components/sections/FaqList";
-import { ContactInfo } from "../_components/ContactInfo";
+import { ContactInfo } from "@/components/sections/ContactInfo";
 import { HelpHead, HelpPage } from "../_components/HelpPage";
 
 export default async function FaqsPage({ params }: PageProps<"/[locale]/faqs">) {
@@ -11,7 +11,7 @@ export default async function FaqsPage({ params }: PageProps<"/[locale]/faqs">) 
   return (
     <HelpPage locale={locale} current="faqs" aside={<ContactInfo locale={locale} />}>
       <HelpHead title={[title]} text={text} />
-      <FaqList locale={locale} searchable />
+      <FaqList locale={locale} />
     </HelpPage>
   );
 }

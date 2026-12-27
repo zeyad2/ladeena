@@ -11,7 +11,7 @@
 .track {
   display: flex;
   width: max-content;
-  animation: ticker 65s linear infinite;
+  animation: ticker 48s linear infinite;
 }
 .track span { display: flex; align-items: center; white-space: nowrap; }
 .track span::after {
@@ -23,9 +23,16 @@
 }
 .banner:hover .track { animation-play-state: paused; }
 .track:dir(rtl) { animation-name: ticker-rtl; }
+@media (max-width: 767px) {
+  .banner .track { animation: mobile-ticker 10s ease-out infinite alternate; }
+  .banner .track:dir(rtl) { --travel: 12.5%; }
+}
+@keyframes mobile-ticker { to { transform: translateX(var(--travel, -12.5%)); } }
 @keyframes ticker { to { transform: translateX(-50%); } }
 @keyframes ticker-rtl { to { transform: translateX(50%); } }
 @media (min-width: 48rem) {
   .banner { font-size: 1rem; }
+  .track { animation-duration: 27.5s; }
+  .track:dir(ltr) { animation-direction: reverse; }
   .track span::after { margin-inline: 1.25rem; background-image: url('/dot.svg'); }
 }

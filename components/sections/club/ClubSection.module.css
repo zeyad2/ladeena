@@ -3,7 +3,7 @@
 .form {
   position: relative;
   display: flex;
-  padding: .28rem;
+  padding: 2px;
   border: 1px solid #dbc1bc80;
   border-radius: 1.875rem;
   background: #ffffff52;
@@ -11,7 +11,7 @@
 }
 .form input { flex: 1; min-width: 0; padding-inline: 1.125rem; border-radius: inherit; }
 .form input::placeholder { color: var(--color-muted); }
-.form button { padding: .75rem 1.5rem; border-radius: inherit; background: black; color: white; transition: background .2s; }
+.form button { padding: .75rem 1.5rem; border-radius: inherit; background: black; color: white; transition: background .3s ease-out; }
 .form button:hover { background: #353535; }
 .form button:lang(ar) { font-size: 1.125rem; }
 .form p { position: absolute; top: calc(100% + .25rem); inset-inline: 1.125rem; font-size: .75rem; color: var(--color-body); }
@@ -23,16 +23,18 @@
 .labels { fill: black; font-size: 24px; font-weight: 700; }
 .ribbon[data-state=waiting] :is(.pink, .black) { stroke-dashoffset: 1; }
 .ribbon[data-state=waiting] .labels { opacity: 0; }
-.ribbon[data-state=playing] .pink { transition: stroke-dashoffset .6s ease-in-out; }
-.ribbon[data-state=playing] .black { transition: stroke-dashoffset .6s ease-in-out .6s; }
-.ribbon[data-state=playing] .labels { transition: opacity .3s ease-out 1.2s; }
+.ribbon[data-state=playing] .pink { transition: stroke-dashoffset .6s linear; }
+.ribbon[data-state=playing] .black { transition: stroke-dashoffset .6s linear .6s; }
+.ribbon[data-state=playing] .labels { transition: opacity .6s linear 1.2s; }
 @media (min-width: 768px) {
   .club { --block: clamp(2rem, 10svh - 1rem, 5rem); padding-top: var(--block); padding-bottom: clamp(.75rem, 3svh, 1.8rem); }
   .head { flex-direction: row; align-items: end; justify-content: space-between; gap: 3rem; }
   .form { flex: 0 1 35.3rem; }
   .form button { width: 8.125rem; font-size: 1.125rem; }
   .head { --sticker-y: .26em; }
+  .head:lang(en) { --sticker-gap: -.18em; }
   .head:lang(ar) { --sticker-y: .36em; }
   .club .ribbon { margin-top: min(3.5rem, 5svh); }
+  .ribbon[data-state=playing] .labels { transition-duration: .3s; }
   .ribbon svg { width: 100%; margin-left: 0; aspect-ratio: auto; height: max(11rem, min(28.61vw, 100svh - var(--block) - 19rem)); }
 }

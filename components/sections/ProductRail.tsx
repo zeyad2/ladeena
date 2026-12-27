@@ -3,13 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { type Localized } from "@/components/site";
 import { ProductCard } from "@/components/ui/ProductCard";
+import { useDragScroll } from "@/components/ui/useDragScroll";
 import blocks from "./blocks.module.css";
 import styles from "./ProductRail.module.css";
 
-const offers = [true, false, true, false, false, false, false];
+const offers = [true, false, false, false, false, true, false, false];
 
 export function ProductRail({ locale, label, products = offers }: Localized & { label: string; products?: boolean[] }) {
   const rail = useRef<HTMLUListElement>(null);
+  useDragScroll(rail);
   const [view, setView] = useState({ start: 0, size: .41 });
 
   useEffect(() => {

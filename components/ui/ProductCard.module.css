@@ -18,6 +18,8 @@
   border-radius: .625rem;
   background: white;
 }
+.card:has([data-cover=true]) { container-type: inline-size; }
+.media[data-cover=true] { height: min(8.9375rem, 88cqw); }
 .art { position: absolute; width: 139.36%; height: 128.94%; max-width: none; left: -19.4%; top: -14.66%; }
 .tag {
   position: absolute;
@@ -40,55 +42,20 @@
   border-radius: 50%;
   background: white;
   filter: drop-shadow(2px 4px 4px #0000001a);
-  transition: scale .2s;
 }
-.heart img { width: 66.7%; height: auto; }
-.heart:hover { scale: 1.08; }
-.heart[aria-pressed=true] img { filter: invert(66%) sepia(30%) saturate(900%) hue-rotate(310deg); }
-.heart[aria-pressed=true] { background: var(--color-petal); }
+.heart svg { width: 66.7%; fill: transparent; stroke: black; stroke-linecap: round; stroke-linejoin: round; transition: fill .3s ease-out, stroke .3s ease-out; }
+.heart[aria-pressed=true] svg { fill: var(--color-peachy-pink); stroke: transparent; animation: pop var(--bouncy); }
+@keyframes pop { from { scale: .6; } }
 .card h3 { font-size: .875rem; font-weight: 700; }
 .card h3 a::after { content: ""; position: absolute; inset: 0; }
 .suffix { font-weight: 700; }
 .note { margin-top: -.4375rem; color: #0009; font-size: .75rem; }
 .card h3:lang(en) { max-width: 9rem; }
-.size {
-  position: relative;
-  z-index: 1;
-  width: 9.5rem;
-  font-size: .75rem;
-}
-.size span { position: absolute; top: -.5rem; inset-inline-start: .8rem; padding-inline: 2px; background: white; line-height: 1; }
-.size select {
-  width: 100%;
-  height: 2.5rem;
-  padding-inline: .75rem 2rem;
-  border: 1px solid #aaa;
-  border-radius: 1.625rem;
-  background: white url(/home/chevron.svg) no-repeat right .9rem center / .7rem;
-  color: var(--color-body);
-  font-size: .75rem;
-  appearance: none;
-}
-.size select:dir(rtl) { background-position: left .9rem center; }
 .single { display: flex; flex-direction: column; gap: 4px; font-size: .75rem; color: #0009; }
 .single span { color: black; }
 .price { direction: ltr; display: flex; align-items: center; gap: .75rem; color: #1f1b1a; font-size: .875rem; }
 .price s { color: var(--color-muted); font-size: .75rem; }
 .price:lang(ar) { flex-direction: row-reverse; }
-.add {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  margin-top: auto;
-  padding: .625rem 1rem;
-  border-radius: var(--radius-pill);
-  background: black;
-  color: white;
-  font-size: .875rem;
-  box-shadow: var(--shadow-button);
-  transition: background .2s;
-}
-.add:hover { background: #353535; }
 @media (max-width: 767px) {
   .tag:dir(rtl) { left: auto; right: 6px; }
   .heart:dir(rtl) { right: auto; left: 6px; }
@@ -96,16 +63,15 @@
 }
 @media (min-width: 768px) {
   .card { gap: .5rem; }
-  .media { height: 15.875rem; border-radius: 1rem; margin-bottom: .5rem; }
+  .media { height: var(--art, 15.875rem); border-radius: 1rem; margin-bottom: .5rem; }
+  .art { left: 50.28%; width: auto; aspect-ratio: 1.285; translate: -50%; }
+  .media[data-cover=true] { height: min(15.875rem, 84.5cqw); }
   .card h3, .card h3:lang(en) { max-width: none; font-size: 1.25rem; }
   .heart { width: 2.25rem; height: 2.25rem; }
   .note { margin-top: 0; font-size: 1rem; }
-  .size { width: 14.875rem; }
-  .size select { height: 2.8rem; font-size: .875rem; }
   .single { width: 14.875rem; font-size: .75rem; }
   .price:lang(ar) { flex-direction: row; }
   .price { margin-bottom: .625rem; font-size: 1.125rem; }
   .price s { font-size: .875rem; }
-  .add { padding-block: .75rem; font-size: 1.125rem; }
   .suffix { display: none; }
 }

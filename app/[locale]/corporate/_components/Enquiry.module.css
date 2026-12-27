@@ -1,19 +1,6 @@
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  width: min(100% - 3rem, 80rem);
-  margin-inline: auto;
-  padding: 1.5rem;
-  border-radius: 1.5rem;
-  background: white;
-}
-.head { display: flex; flex-direction: column; gap: 1.182rem; }
-.head h2 { display: flex; flex-direction: column; color: black; font-size: 1.5rem; line-height: normal; }
-.head h2 > span { font-weight: 400; }
-.head p { max-width: 19rem; color: var(--color-body); font-size: .875rem; line-height: normal; }
-.form { display: flex; flex-direction: column; align-items: flex-start; gap: 1.182rem; }
 .type {
+  position: relative;
+  max-width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -27,19 +14,56 @@
   line-height: normal;
 }
 .type:lang(ar) { width: auto; gap: .5rem; }
-.type label { display: grid; place-items: center; height: 2.087rem; padding-inline: .606rem; border-radius: 999px; cursor: pointer; transition: background .2s; }
-.type label span { opacity: .6; transition: opacity .2s; }
-.type label[data-active=true] { background: var(--color-petal); }
-.type label[data-active=true] span { opacity: 1; }
+.type label { display: grid; place-items: center; height: 2.087rem; padding-inline: .606rem; border-radius: 999px; cursor: pointer; position: relative; }
+.type label[data-active=true] { background: var(--color-petal); view-transition-name: enquiry-selected; }
+.type label[data-active=false] { opacity: .6; view-transition-name: enquiry-other; }
 .type label:has(input:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (min-width: 768px) {
-  .section { gap: 3rem; width: min(100% - 2 * var(--gutter), 80rem); padding: 8rem 3rem; border-radius: 2.25rem; }
-  .head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 2rem; }
-  .head h2 { font-size: 2.25rem; }
-  .head p { flex-shrink: 0; width: 24rem; max-width: none; font-size: 1.125rem; }
-  .form { gap: 2rem; }
   .type { width: 22.5625rem; padding: .359rem; filter: drop-shadow(0 1.435px 1.435px #0000000d); font-size: 1.256rem; }
-  .type:lang(ar) { width: auto; gap: .5rem; }
   .type label { height: 3.23rem; padding-inline: .9375rem; }
-  .type ~ button { margin-top: -.9rem; }
+}
+
+.body { width: 100%; }
+.body fieldset { min-width: 0; }
+.body fieldset:disabled { display: none; }
+
+/* Keep the rest of the page live while the form layers move. */
+:root:has(.type) { view-transition-name: none; }
+:root:has(.type)::view-transition-group(*) {
+  animation-duration: 300ms;
+  animation-timing-function: ease-out;
+}
+:root:has(.type)::view-transition-group(enquiry-selected) { z-index: 1; }
+/* The layers meet about a third of the way through an ease-out. */
+:root:has(.type)::view-transition-old(*) { animation: leave 300ms linear both; }
+:root:has(.type)::view-transition-new(*) { animation: enter 300ms linear both; }
+:root:has(.type)::view-transition-old(*):only-child { animation: disappear 95ms ease-out both; }
+:root:has(.type)::view-transition-new(*):only-child { animation: disappear 100ms 200ms ease-in reverse both; }
+:root:has(.type)::view-transition-old(enquiry-selected),
+:root:has(.type)::view-transition-new(enquiry-selected),
+:root:has(.type)::view-transition-old(enquiry-other),
+:root:has(.type)::view-transition-new(enquiry-other) {
+  object-fit: none;
+  height: 100%;
+}
+@keyframes leave { 0%, 28% { opacity: 1; } 35%, 100% { opacity: 0; } }
+@keyframes enter { 0%, 28% { opacity: 0; } 35%, 100% { opacity: 1; } }
+@keyframes disappear { to { opacity: 0; } }
+
+.occasion { view-transition-name: enquiry-occasion; }
+.budget { view-transition-name: enquiry-budget; }
+.company { view-transition-name: enquiry-company; }
+.quantity, .partnership { view-transition-name: enquiry-quantity; }
+.name { view-transition-name: enquiry-name; }
+.phone { view-transition-name: enquiry-phone; }
+.body label:has(> input[name=email]) { view-transition-name: enquiry-email; }
+.body label:has(> textarea) { view-transition-name: enquiry-notes; }
+.body + button { view-transition-name: enquiry-submit; }
+
+/* Figma matches opposite columns within each of the first two rows. */
+@media (min-width: 768px) {
+  .body[data-partner=true] .company { view-transition-name: enquiry-budget; }
+  .body[data-partner=true] .partnership { view-transition-name: enquiry-occasion; }
+  .body[data-partner=true] .name { view-transition-name: enquiry-quantity; }
+  .body[data-partner=true] .phone { view-transition-name: enquiry-company; }
 }

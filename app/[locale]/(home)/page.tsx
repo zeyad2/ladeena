@@ -3,6 +3,7 @@ import { AboutSection } from "./_components/AboutSection";
 import { BestSellerSection } from "./_components/BestSellerSection";
 import { CategorySection } from "./_components/CategorySection";
 import { ClubSection } from "@/components/sections/club/ClubSection";
+import { CreatorsSection } from "./_components/CreatorsSection";
 import { GiftsSection } from "./_components/GiftsSection";
 import { GlowBanner } from "./_components/GlowBanner";
 import { HeroSection } from "./_components/HeroSection";
@@ -18,7 +19,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (locale !== "ar" && locale !== "en") notFound();
   return (
-    <main>
+    <main className="max-md:pb-12">
       <HeroSection locale={locale} />
       <div className={home.stack}>
         <CategorySection locale={locale} />
@@ -31,6 +32,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         <SpendSection locale={locale} />
         <PerksSection locale={locale} />
         <AboutSection locale={locale} />
+        <CreatorsSection locale={locale} />
         <GiftsSection locale={locale} />
       </div>
       <OfferPopup locale={locale} />

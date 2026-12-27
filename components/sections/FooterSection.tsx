@@ -18,9 +18,9 @@ function Directory({ locale }: Localized) {
   }
   return (
     <nav className={styles.directory} aria-label={ar ? "دليل الموقع" : "Footer"}>
-      <div><h3>{ar ? "اكتشف" : "Explore"}</h3>{links(["your-way", "gifts", "blogs", "story"])}</div>
+      <div><h3>{ar ? "اكتشفي" : "Explore"}</h3>{links(["your-way", "gifts", "blogs", "story", "partnership", "create"])}</div>
       <div><h3>{ar ? "منتجات" : "Products"}</h3>{links([...menus.shop, "best-seller", "offers"])}</div>
-      <div><h3>{ar ? "عائلة العطور" : "Scent Family"}</h3>{links(menus.scents.filter(id => id !== "scent-quiz"))}</div>
+      <div><h3>{ar ? "عائلة العطور" : "Scent Family"}</h3>{links(menus.scents)}</div>
       <div><h3>{ar ? "مساعدة" : "Help"}</h3>{links(help)}</div>
       <div><h3>{ar ? "موقع المتجر" : "Store Location"}</h3>
         {stores.map(store => <a key={store[0]} href={mapUrl(store[0])} target="_blank" rel="noreferrer">{store[ar ? 1 : 0]}</a>)}
@@ -54,11 +54,12 @@ export function FooterSection({ locale }: Localized) {
           <Directory locale={locale} />
         </div>
         <div className={styles.bottom} dir="ltr">
-          <div className={styles.credit} lang="en">
-            <p>© 2026 Ladeena House of Beauty. All rights reserved.<br />Handcrafted with reverence.</p>
-            <small>Powered by MKYCOMM.</small>
+          <div className={styles.credit} dir={ar ? "rtl" : "ltr"}>
+            {ar ? <p>© 2026 لادينه دار الجمال. جميع الحقوق محفوظة.<br />صُنع بعناية.</p> :
+              <p>© 2026 Ladeena House of Beauty. All rights reserved.<br />Handcrafted with reverence.</p>}
+            <small>{ar ? <>تطوير <bdi>MKYCOMM</bdi></> : "Powered by MKYCOMM."}</small>
           </div>
-          <Payments className={styles.payments} />
+          <Payments locale={locale} className={styles.payments} />
           <div className={styles.social}>
             {socialLinks.map(([name, url, size]) => {
               const icon = <Image src={`/${name.toLowerCase()}.svg`} width={size} height={size} alt={name} />;

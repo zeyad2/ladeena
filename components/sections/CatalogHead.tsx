@@ -11,6 +11,7 @@ export function CatalogHead({ locale, tabs, allLabel, active }: Props) {
   const copy = shopCopy(locale);
   const [parent] = tabs;
   const current = active ?? parent;
+  const tab = tabs.includes(current) ? current : parent;
   return (
     <div className={styles.head}>
       <nav aria-label={copy.crumbs}>
@@ -26,7 +27,7 @@ export function CatalogHead({ locale, tabs, allLabel, active }: Props) {
         <ul>
           {tabs.map(id => (
             <li key={id}>
-              <Link href={href(id)} aria-current={id === current ? "page" : undefined}>
+              <Link href={href(id)} aria-current={id === tab ? (id === current ? "page" : "true") : undefined}>
                 {id === parent && allLabel ? allLabel : label(id)}
               </Link>
             </li>

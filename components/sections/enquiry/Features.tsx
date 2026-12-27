@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Localized } from "@/components/site";
-import { corporateCopy } from "./content";
+import { enquiryCopy } from "./content";
 import styles from "./Features.module.css";
 
 const icons = [
@@ -11,7 +11,7 @@ const icons = [
 ] as const;
 
 export function Features({ locale }: Localized) {
-  const copy = corporateCopy(locale).features;
+  const copy = enquiryCopy(locale).features;
   return (
     <ul className={styles.features}>
       {copy.map((lines, i) => {

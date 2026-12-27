@@ -2,6 +2,7 @@
 .rail {
   display: flex;
   align-items: flex-start;
+  justify-content: safe center;
   gap: 1rem;
   width: 100%;
   overflow-x: auto;
@@ -11,6 +12,7 @@
   scrollbar-width: none;
 }
 .rail::-webkit-scrollbar { display: none; }
+.rail[data-start=middle] { scroll-snap-type: none; }
 .rail:focus-visible { outline-offset: -3px; }
 .item { flex-shrink: 0; width: 9.1875rem; scroll-snap-align: center; }
 .item:nth-child(even) { margin-top: 1.625rem; }
@@ -29,27 +31,46 @@
   text-align: center;
   white-space: pre-line;
 }
-.tile img { object-fit: cover; transition: scale .4s; }
-.tile:hover img { scale: 1.04; }
+.tile img { object-fit: cover; }
 .tile[data-dim=true]::after { content: ""; position: absolute; inset: 0; background: #00000033; }
 .tile[data-notched=true] { overflow: visible; border-radius: 0; background: none; }
 .tile[data-notched=true] { height: 10.6875rem; }
-.tile[data-notched=true] img { transition: none; scale: 1; }
 .tile[data-top=true] img { object-position: top; }
 .tile[data-masked=true] { border-radius: 0; background: none; mask: url(/home/tile-mask.png) center / 100% 100%; }
 .tile span { position: relative; z-index: 1; padding-inline: .5rem; text-wrap: balance; }
 .progress { position: relative; width: 6.0791rem; height: .456rem; border-radius: .58rem; background: #eaeaea; }
+.progress[hidden] { display: none; }
 .progress span { position: absolute; top: .0625rem; height: .304rem; border-radius: .58rem; background: black; transition: inset-inline-start .15s linear; }
+@media (max-width: 767px) {
+  .tile[data-id=floral] span { translate: 0 4px; }
+  .tile[data-id=scrub] span { translate: 0 -4px; }
+  .tile[data-notched=true]::after { content: ""; position: absolute; inset: 0; background: #00000033; }
+  .tile[data-notched=true] { border-radius: .75rem; overflow: hidden; mask: url(/home/tile-mask.png) center / 100% 100%; }
+  .tile[data-notched=true] img:not(.mobile) { display: none; }
+  .tile[data-masked=true] { height: 10.6875rem; }
+  .rail:has([data-masked=true]) { reading-flow: flex-visual; }
+  .rail:has([data-masked=true]) .item {
+    &:nth-child(1) { order: 5; }
+    &:nth-child(2) { order: 2; }
+    &:nth-child(3) { order: 1; }
+    &:nth-child(4) { order: 3; margin-top: 0; }
+    &:nth-child(5) { order: 4; margin-top: 1.625rem; }
+    &:nth-child(6) { display: none; }
+  }
+}
 @media (min-width: 768px) {
-  .wrap { gap: 3rem; }
-  .wrap:has([data-masked=true]) { gap: 5.8rem; }
-  .rail:has([data-masked=true]) { scroll-snap-type: none; }
-  .rail { gap: 1.5rem; }
+  .tile .mobile { display: none; }
+  .wrap { gap: min(3rem, 7svh - .9rem); }
+  .wrap:has([data-masked=true]) { gap: min(5.8rem, 14svh - 2rem); }
+  .rail { gap: 1.5rem; scroll-snap-type: none; }
   .item { width: 17.375rem; }
   .item:nth-child(even) { margin-top: 6rem; }
-  .tile, .tile[data-notched=true] { height: 17.5rem; }
+  .tile, .tile[data-notched=true] { height: min(17.5rem, 26svh + 5.75rem); }
   .tile { border-radius: 1rem; font-size: 2rem; }
   .tile:is([data-notched=true], [data-masked=true]) { border-radius: 0; }
   .progress { width: 10rem; height: .75rem; border-radius: .958rem; background: #e2e2e299; }
   .progress span { top: .125rem; height: .5rem; border-radius: .958rem; }
+}
+@media (min-width: 768px) and (max-height: 723px) {
+  .tile[data-notched=true] { mask: url(/home/tile-mask.png) center / 100% 100%; }
 }

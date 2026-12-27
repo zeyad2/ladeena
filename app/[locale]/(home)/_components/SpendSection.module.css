@@ -63,13 +63,14 @@
 .copy h2 > strong, .copy h2 > span { display: block; }
 .copy h2 > span { font-weight: 400; }
 .copy h2 > span:lang(en) { font-style: italic; }
-.panel[data-state=waiting] .hang { translate: 0 -130%; }
+.copy h2 > strong { position: relative; left: var(--shift, 0); }
+.panel[data-state=waiting] .hang { translate: 0 calc(-1 * (var(--h) + var(--top)) * var(--u)); }
 .panel[data-state=waiting] .gift p { opacity: 0; }
-.panel[data-state=playing] .hang { transition: translate 1s cubic-bezier(.3, 1.35, .55, 1) var(--delay); }
-.panel[data-state=playing] .gift p { transition: opacity .5s calc(var(--delay) + .7s); }
-.gift[data-gift=set] { --delay: .1s; }
-.gift[data-gift=tube] { --delay: .7s; }
-.gift[data-gift=lotion] { --delay: 1.3s; }
+.panel[data-state=playing] .hang { transition: translate var(--gentle) var(--delay); }
+.panel[data-state=playing] .gift p { transition: opacity var(--gentle) var(--delay); }
+.gift[data-gift=set] { --delay: 0s; }
+.gift[data-gift=tube] { --delay: 1.02s; }
+.gift[data-gift=lotion] { --delay: 2.04s; }
 @media (min-width: 768px), (orientation: landscape) {
   .panel { height: clamp(15rem, 100svh - 2 * var(--block), 37.5rem); border-radius: 3.5rem; }
   .gift { --u: 1cqh; --scale: .79; --half: 4.5; }
@@ -83,9 +84,18 @@
   .copy { position: absolute; inset: auto 0 max(1.5rem, 9.33cqh); padding-bottom: 0; }
   .copy h2 { font-size: clamp(1.75rem, 2.5vw, 2.25rem); line-height: normal; }
   .copy h2 > span:lang(en) { font-style: normal; }
+  .copy h2:lang(en) { --shift: .8125rem; --sticker-y: -.33em; }
+  .copy h2:lang(ar) { --shift: -1.0625rem; --sticker-y: -.4em; --word-gap: -.24em; position: relative; top: .3125rem; }
 }
 @media (orientation: landscape) and (max-height: 34rem) {
   .panel .gift[data-gift=set], .panel:lang(ar) .gift[data-gift=set] { --w: 26.13; --h: 66.97; --top: -38.38; --lx: 14.82; --ly: 35; }
   .copy { gap: .75rem; bottom: 1rem; }
   .copy h2 { font-size: 1.5rem; line-height: 1.2; }
+}
+@media (max-width: 767px) and (orientation: portrait) {
+  .panel:lang(ar) .gift[data-gift=lotion] { --cx: 19.2; --w: 33.7; --top: 24.7; --h: 123.4; --lx: 13.3; }
+  .panel:lang(ar) .gift[data-gift=lotion] .hang::before { content: ""; position: absolute; bottom: calc(100% - var(--u)); width: 100%; height: calc((var(--top) + 1) * var(--u)); scale: 1 -1; background: var(--art) center top / auto calc(var(--h) * var(--u)); }
+  .copy h2:lang(ar) { --shift: -.8125rem; }
+  .copy h2:lang(en) { text-align: start; }
+  .copy h2:lang(en) > strong { width: 0; white-space: nowrap; }
 }

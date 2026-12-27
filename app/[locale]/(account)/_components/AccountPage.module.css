@@ -1,0 +1,42 @@
+.page { padding: .375rem 0 2.5rem; background: white; color: black; line-height: normal; }
+.crumbs { width: min(100% - 2 * var(--gutter), 90rem); margin: 1.5rem auto 0; }
+.layout { width: min(100% - 2 * var(--gutter), 90rem); margin: 1.5rem auto 0; }
+.panel { display: flex; flex-direction: column; gap: 1.5rem; max-width: 36rem; margin-inline: auto; }
+.panel header { display: flex; flex-direction: column; gap: .5rem; }
+.panel h1 { font-size: 1.5rem; }
+.panel header p, .password p { color: var(--color-body); font-size: .875rem; }
+.form { display: flex; flex-direction: column; gap: 1.25rem; }
+.password { position: relative; grid-column: 1 / -1; }
+.password input:lang(ar), .password input { padding-inline: 1rem 3.25rem; }
+.password input:lang(ar) { padding-inline: 3.25rem 1rem; }
+.password > button { position: absolute; inset-block-start: 1.7rem; inset-inline-end: .25rem; display: grid; place-items: center; width: 2.75rem; height: 3rem; color: var(--color-body); }
+.password p { margin-top: .375rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+.actions button { padding: .875rem 2rem; font: inherit; font-size: 1rem; }
+.actions a, .other a { text-decoration: underline; text-underline-offset: 3px; }
+.actions a, .other, .status { font-size: .875rem; }
+.other a { font-weight: 700; }
+.status { padding: .75rem 1rem; border-radius: .5rem; background: var(--color-petal); }
+.status:empty { display: none; }
+.photo { display: none; }
+@media (min-width: 768px) {
+  .page { padding: 1rem 0 3rem; }
+  .crumbs { margin-top: clamp(.75rem, 3svh, 2rem); }
+  .panel h1 { font-size: 2.25rem; }
+  .panel header p { font-size: 1.125rem; }
+  .actions a, .other { font-size: 1rem; }
+}
+@media (min-width: 64rem) {
+  .page { --bars: calc(var(--nav-height) + 5rem); padding-bottom: 1.5rem; }
+  .layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5rem); align-items: center; min-height: min(calc(var(--screen) - var(--bars) - 1.5rem), 50rem); margin-top: clamp(.5rem, 2svh, 1.5rem); }
+  .panel { width: 100%; }
+  .photo { position: relative; display: block; align-self: stretch; overflow: hidden; border-radius: 2.25rem; background: var(--color-petal); }
+  .photo img { object-fit: cover; object-position: center 45%; }
+}
+@media (min-width: 768px) and (max-height: 45rem) {
+  .panel { gap: 1rem; }
+  .panel h1 { font-size: 1.75rem; }
+  .panel header p { font-size: 1rem; }
+  .form, .form > :first-child { gap: .875rem; }
+  .form [data-wide=true], .password { grid-column: auto; }
+}

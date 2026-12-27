@@ -6,6 +6,9 @@
 .tabs button:focus-visible { outline-offset: 1px; }
 .grid { display: grid; gap: 1.5rem; list-style: none; }
 .grid li { display: flex; min-width: 0; }
+@media (max-width: 767px) {
+  .grid li[data-repeat=true] { display: none; }
+}
 @media (min-width: 768px) {
   .section { gap: 3rem; padding-block: 5rem; }
   .tabs { gap: 2rem; }

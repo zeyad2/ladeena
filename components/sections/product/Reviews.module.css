@@ -3,6 +3,7 @@
 .title strong, .title > span { display: block; }
 .title > span { font-weight: 400; line-height: 1.2; }
 .title > span:lang(en) { font-style: italic; }
+.title:lang(ar) strong { position: relative; inset-inline-start: .75rem; }
 .track {
   display: flex;
   align-items: flex-start;
@@ -19,6 +20,7 @@
 .track li { flex-shrink: 0; padding-top: 0; scroll-snap-align: center; transition: padding-top .3s; }
 .track li[data-active=true] { padding-top: 1.5rem; }
 .track article { display: flex; align-items: center; width: 19.0313rem; }
+.track article:dir(rtl) { flex-direction: row-reverse; }
 .photo { position: relative; flex-shrink: 0; width: 7.1367rem; height: 10.1104rem; overflow: hidden; border-radius: .75rem; }
 .photo img { object-fit: cover; }
 .body {
@@ -40,10 +42,14 @@
 .body footer span:not(.stars) { color: #55423f; font-size: .5rem; line-height: .5352rem; }
 .stars { display: flex; gap: 2.654px; }
 .stars img { width: 11.943px; height: 11.346px; padding: 0; }
+@media (max-width: 767px) { .title:lang(ar) { min-height: 3.625rem; } }
 @media (min-width: 768px) {
-  .section { gap: 3rem; padding-block: 5rem; }
+  .section { gap: clamp(1.25rem, 12svh - 3.75rem, 3rem); padding-block: clamp(1.5rem, 22svh - 7.4rem, 5rem); }
+  .section:lang(ar) { gap: min(5.6rem, 14svh - 2.2rem); }
   .title { font-size: 2.25rem; }
   .title strong { line-height: normal; }
+  .title:lang(ar) { --sticker-y: -.05em; }
+  .title:lang(ar) strong { inset-inline-start: 1.1875rem; }
   .title > span { line-height: normal; }
   .title > span:lang(en) { font-style: normal; }
   .track { gap: 2rem; padding-inline: calc(50% - 20rem); }
@@ -51,6 +57,7 @@
   .track article { width: 40rem; }
   .photo { width: 15rem; height: 21.25rem; border-radius: 1.5rem; }
   .body { width: 25rem; height: 21.25rem; padding: 2.25rem 1rem 2.25rem 1.75rem; border-radius: 1.5rem; }
+  .body:lang(ar) { padding-inline: 1.75rem; }
   .body blockquote { font-size: 1.25rem; }
   .body footer { gap: 6.188px; padding-bottom: 2.813px; }
   .body footer strong { font-size: 1.125rem; }

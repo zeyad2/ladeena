@@ -28,7 +28,7 @@ export function ProductOverview({ locale, trail, crumb, title, price, art, store
         <div className={styles.buy}>
           <header className={styles.header}>
             <h1>{title}</h1>
-            <p className={styles.tagline}>{copy.tagline}</p>
+            <p className={styles.tagline}>{art ? copy.giftCard.tagline : copy.tagline}</p>
             <div className={styles.rating}>
               <span role="img" aria-label="5">
                 {[0, 1, 2, 3, 4].map(i => <Image key={i} src="/product/star.svg" width={13.3333} height={12.6667} alt="" />)}

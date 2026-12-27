@@ -21,7 +21,9 @@ export function ScentPanels({ locale }: Localized) {
   const { href, label } = site(locale);
   const [active, setActive] = useState<Destination>("fresh");
   return (
-    <ul className={styles.panels}>
+    <ul className={styles.panels} onPointerLeave={event => {
+      if (event.pointerType === "mouse") setActive("fresh");
+    }}>
       {scents.map(([id, image]) => (
         <li key={id} data-active={active === id} onPointerEnter={event => {
           if (event.pointerType === "mouse") setActive(id);
@@ -35,7 +37,8 @@ export function ScentPanels({ locale }: Localized) {
             }
           }}>
             <Image src={image} alt="" fill sizes="(max-width: 767px) 100vw, 53vw" />
-            <span>{label(id)}</span>
+            <span className={styles.settled}><Image src={image} alt="" fill sizes="(max-width: 767px) 100vw, 53vw" /></span>
+            <span className={styles.name}>{label(id)}</span>
             <Image className={styles.arrow} src="/home/arrow-up-white.svg" width={56} height={56} alt="" />
           </Link>
         </li>

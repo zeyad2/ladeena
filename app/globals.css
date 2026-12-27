@@ -3,6 +3,7 @@
 
 @theme static {
   --color-peachy-pink: #f6a5a2;
+  --color-coral: #f37e7a;
   --color-blush: #fdcac6;
   --color-petal: #fde3e2;
   --color-apricot: #f9b294;
@@ -12,6 +13,7 @@
   --color-sky: #d2e5f6;
   --color-lilac: #ddd9ea;
   --color-ink: #11121d;
+  --color-navy: #313553;
   --color-muted: #969696;
   --color-body: #46464d;
   --color-line: #dbc1bc;
@@ -37,6 +39,10 @@
 }
 
 :root {
+  /* Figma's Gentle (1.02s) and Bouncy (.96s) prototype springs */
+  --gentle: 1.02s linear(0, .1, .307, .527, .713, .851, .941, .994, 1.02, 1.028, 1.027, 1.022, 1.015, 1.01, 1.005, 1.002, 1.001, 1, .999, .999, 1);
+  --bounce: linear(0, .15, .494, .877, 1.178, 1.339, 1.355, 1.266, 1.129, .997, .906, .869, .88, .921, .973, 1.016, 1.042, 1.048, 1.039, 1.021, 1.003, .99, .983, .983, .988, .995, 1.001, 1.005, 1.006, 1.006, 1.003, 1.001, .999, .998, .998, .998, .999, 1, 1.001, 1.001, 1);
+  --bouncy: .96s var(--bounce);
   --accent: var(--jakarta), Tajawal, var(--satoshi), sans-serif;
   --gutter: 1.5rem;
   --banner: 2.5rem;
@@ -75,9 +81,12 @@
   button, summary { cursor: pointer; }
   strong { font-weight: 700; }
   :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-  body:has(dialog[open]) { overflow: hidden; }
+  body:has(dialog[open]:not([data-panel=stores])) { overflow: hidden; }
   ::selection { background: var(--color-blush); color: var(--color-ink); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+[data-dragging] { cursor: grabbing; user-select: none; }
+[data-dragging] * { cursor: inherit !important; }

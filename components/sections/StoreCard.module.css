@@ -38,6 +38,13 @@
 .hours { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; font: .8125rem var(--accent); }
 @media (min-width: 768px) {
   .card { padding: 2rem; }
+  .card:not([data-small=true]) {
+    padding-top: 2.34375rem;
+    margin-bottom: -1rem;
+    & .head { gap: .40625rem; }
+    & .hours { padding-block: .25rem; }
+  }
+  .select:lang(ar) { height: 4.8125rem; }
   .head h2 { font-size: 1rem; }
   .head p { font-size: 1.5rem; }
   .select { height: 5rem; padding-inline: 1.75rem 4rem; border-radius: 2.25rem; background-position: right 1.75rem center; font-size: 1.5rem; }
@@ -48,4 +55,24 @@
   .pin:nth-child(4) { --x: 121px; --y: 50px; }
   .pin:nth-child(5) { --x: -123px; --y: 28px; }
   .hours { font: inherit; font-size: 1rem; }
+  .card[data-small=true] {
+    & h2 { font-size: .875rem; }
+    & .head p { font-weight: 500; }
+    & .hours { padding-block: 4px; font: .8125rem var(--accent); }
+    & .hours span:last-child { font-weight: 500; }
+  }
+}
+@media (max-width: 767px) {
+  .head { padding-top: .34rem; }
+  .head p:lang(en) { line-height: 1.5rem; }
+  .hours { padding-block: .25rem; row-gap: .65rem; }
+  .hours span:last-child { font-weight: 500; }
+}
+@media (min-width: 80rem) {
+  .card:not([data-small=true]) {
+    & .pin:nth-child(2) { --x: 32px; --y: 154px; }
+    & .pin:nth-child(3) { --x: -436px; --y: 164px; }
+    & .pin:nth-child(4) { --x: -379px; --y: 28px; }
+    & .pin:nth-child(5) { --x: -75px; --y: 28px; }
+  }
 }

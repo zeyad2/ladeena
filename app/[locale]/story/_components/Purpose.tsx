@@ -7,6 +7,7 @@ import { storyCopy } from "./content";
 import styles from "./Purpose.module.css";
 
 const cards = ["mission", "vision"] as const;
+const art = { mission: [257, 251], vision: [240, 240] };
 
 export function Purpose({ locale }: Localized) {
   const copy = storyCopy(locale);
@@ -29,7 +30,7 @@ export function Purpose({ locale }: Localized) {
               <span>{copy[id].title}</span>
             </button>
             <div id={`${id}-panel`} className={styles.panel} hidden={active !== id} tabIndex={-1}>
-              <Image src={`/story/${id}.svg`} width={240} height={240} alt="" />
+              <Image src={`/story/${id}.svg`} width={art[id][0]} height={art[id][1]} alt="" />
               <div>
                 <h2>{copy[id].title}</h2>
                 <p>{copy[id].text}</p>

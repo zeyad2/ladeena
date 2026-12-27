@@ -21,7 +21,7 @@ export function Reassurance({ locale, store = true }: Localized & { store?: bool
           </li>
         </ul>
         <div className={styles.payments}>
-          <Payments className={styles.logos} />
+          <Payments locale={locale} className={styles.logos} />
           <p>{copy.secure}</p>
         </div>
       </div>

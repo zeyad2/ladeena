@@ -20,5 +20,6 @@
   .tabs { gap: 2rem; }
   .tabs button { font-size: 1rem; }
   .panel:lang(ar) { max-width: 58rem; }
+  .tabs:has(button:only-child) ~ .panel:lang(ar) { max-width: none; }
   .panel { max-width: 48rem; font-size: 1.125rem; }
 }

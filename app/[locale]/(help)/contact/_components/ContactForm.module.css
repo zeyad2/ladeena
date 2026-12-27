@@ -1,5 +1,13 @@
 .form { display: flex; flex-direction: column; align-items: flex-start; gap: 1.125rem; }
 .form label:lang(en) > span:first-child, .form div > label:lang(en) { text-transform: uppercase; }
 @media (max-width: 767px) {
-  .form label > span:first-child, .form div > label[for] { font: 600 .75rem var(--accent); }
+  .form { --field: 0; }
+  .form > div { gap: 1.15rem; }
+  .form label > span:first-child, .form div > label[for] { font: 600 .591rem var(--accent); }
+  .form label:lang(en) > span:first-child, .form div > label[for]:lang(en) { letter-spacing: .03rem; }
+  .form label > input, .form div > button ~ input { height: 2.125rem; padding-block: 0; }
+  .form label > :is(input, textarea), .form div:has(> button) { padding-inline: .8125rem; }
+  .form div > div > button { height: 2.125rem; color: #969696; font: 600 .6875rem var(--accent); }
+  .form div > textarea, .form label > textarea { height: 8.9375rem; }
+  .form ::placeholder { font: .6875rem var(--accent); }
 }

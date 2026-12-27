@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { drawerOrder, featured, labels, mapUrl, menus, site, stores, type Destination, type Localized } from "@/components/site";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { drawerOrder, featured, labels, mapUrl, menus, searchText, site, stores, type Destination, type Localized } from "@/components/site";
 import styles from "./NavigationDialog.module.css";
 
 export type Panel = "menu" | "stores" | "search";
 
-export function NavigationDialog({ locale, panel, close }: Localized & { panel: Panel; close: () => void }) {
+export function NavigationDialog({ locale, panel, anchor, close }: Localized & { panel: Panel; anchor?: CSSProperties; close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const { ar, home } = site(locale);
   const title = {
@@ -25,7 +25,7 @@ export function NavigationDialog({ locale, panel, close }: Localized & { panel: 
   }, [panel]);
 
   return (
-    <dialog className={styles.dialog} data-panel={panel} ref={ref} aria-label={title}
+    <dialog className={styles.dialog} data-panel={panel} style={anchor} ref={ref} aria-label={title}
       onClose={e => { if (!e.currentTarget.open) close(); }}
       onClick={e => {
         if (e.target === e.currentTarget || (e.target as Element).closest("a")) ref.current?.close();
@@ -78,9 +78,10 @@ function MobileMenu({ locale }: Localized) {
         {ar ? "تسجيل الدخول" : "Log In"}
       </Link>
       <div className={styles.social}>
-        <Image src="/drawer-social.svg" width={74} height={28} alt="" />
-        {process.env.NEXT_PUBLIC_FACEBOOK_URL && <a aria-label="Facebook" href={process.env.NEXT_PUBLIC_FACEBOOK_URL} />}
-        {process.env.NEXT_PUBLIC_INSTAGRAM_URL && <a aria-label="Instagram" href={process.env.NEXT_PUBLIC_INSTAGRAM_URL} />}
+        {([["Facebook", process.env.NEXT_PUBLIC_FACEBOOK_URL], ["Instagram", process.env.NEXT_PUBLIC_INSTAGRAM_URL]] as const).map(([name, url]) => {
+          const icon = <Image src={`/drawer-${name.toLowerCase()}.svg`} width={28} height={28} alt="" />;
+          return url ? <a key={name} aria-label={name} href={url}>{icon}</a> : <span key={name}>{icon}</span>;
+        })}
       </div>
     </div>
   </>;
@@ -89,8 +90,9 @@ function MobileMenu({ locale }: Localized) {
 function Search({ locale }: Localized) {
   const { label, href, ar } = site(locale);
   const [query, setQuery] = useState("");
+  const term = searchText(query);
   const matches = (Object.keys(labels) as Destination[]).filter(id =>
-    labels[id].some(value => value.toLowerCase().includes(query.toLowerCase().trim())));
+    labels[id].some(value => searchText(value).includes(term)));
   return (
     <div className={styles.results}>
       <input type="search" aria-label={ar ? "بحث" : "Search"} value={query} onChange={e => setQuery(e.target.value)}

@@ -1,0 +1,31 @@
+.head { --text-max: 34.875rem; --sticker-gap: -.17em; }
+.rail {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar { display: none; }
+.rail:focus-visible { outline-offset: -3px; }
+.rail li {
+  position: relative;
+  flex-shrink: 0;
+  width: 16.25rem;
+  height: 28.875rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #eee2d7;
+  scroll-snap-align: center;
+}
+.rail li:first-child { margin-inline-start: auto; }
+.rail li:last-child { margin-inline-end: auto; }
+.rail li:nth-child(even) { margin-top: 1.625rem; }
+.rail img { object-fit: cover; }
+@media (min-width: 768px) {
+  .head:lang(en) { --sticker-y: -.15em; }
+  .rail { gap: 1.5rem; width: min(100% - 2 * var(--gutter), 90rem); margin-inline: auto; overflow: visible; }
+  .rail li { flex: 1; height: clamp(20rem, min(45.83vw, 75svh), 46.25rem); border-radius: 1.5rem; }
+  .rail li:nth-child(even) { margin-top: 3.75rem; }
+}

@@ -1,8 +1,9 @@
 import Image from "next/image";
+import type { Localized } from "@/components/site";
 import styles from "./Payments.module.css";
 
-export function Payments({ className = "" }: { className?: string }) {
-  return <ul className={`${styles.list} ${className}`} aria-label="Payment methods">
+export function Payments({ locale, className = "" }: Localized & { className?: string }) {
+  return <ul className={`${styles.list} ${className}`} aria-label={locale === "ar" ? "طرق الدفع" : "Payment methods"}>
     {["Tamara", "Tabby", "Mada", "Apple Pay", "Visa", "Mastercard"].map(name => {
       const key = name.toLowerCase().replace(" ", "-");
       return (

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { StickerWord } from "@/components/sections/SectionHeading";
 import type { Localized } from "@/components/site";
+import { useDragScroll } from "@/components/ui/useDragScroll";
 import { productCopy } from "./content";
 import styles from "./Reviews.module.css";
 
@@ -22,6 +23,7 @@ export function Reviews({ locale }: Localized) {
   const copy = productCopy(locale).reviews;
   const id = useId();
   const track = useRef<HTMLUListElement>(null);
+  useDragScroll(track);
   const [active, setActive] = useState(middle);
   const current = useRef(middle);
 

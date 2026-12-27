@@ -12,20 +12,24 @@
 .head :is(h1, h2) { color: black; font-size: 1.5rem; font-weight: 400; }
 .head :is(strong, span) { display: block; }
 .head p { max-width: 19rem; color: var(--color-body); font-size: .875rem; }
+@media (max-width: 767px) { .content:has(> [data-small]) { gap: 2.5rem; } }
 @media (min-width: 768px) {
-  .page { padding: 1rem 0 5rem; }
-  .top { margin-top: 2rem; }
+  .page { padding: 1rem 0 3rem; }
+  .top { gap: 2rem; margin-top: 2rem; }
+  .top::after { margin-top: -2rem; }
   .tabs ul { gap: 2rem; }
   .tabs a { font-size: 1.25rem; }
   .layout { gap: 3rem; margin-top: 3rem; }
-  .content { gap: 3rem; padding: 3rem clamp(0rem, 3.33vw, 3rem); }
+  .content { gap: clamp(1.25rem, 12svh - 3.75rem, 3rem); padding: clamp(1.25rem, 12svh - 3.75rem, 3rem) clamp(0rem, 3.33vw, 3rem); }
   .head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 2rem; }
   .head :is(h1, h2) { font-size: 2.25rem; }
-  .head p { flex: 0 1 24rem; max-width: none; font-size: 1.125rem; }
+  .head p { flex: 0 1 23.9375rem; padding-inline-end: .4rem; max-width: none; font-size: 1.125rem; }
 }
 @media (min-width: 70rem) {
-  .layout[data-aside=true] { min-height: 50.25rem; flex-direction: row; align-items: flex-start; }
-  .layout[data-aside=true] .content { flex: 1.892; padding-inline-end: 2.375rem; }
+  .layout { min-height: min(50.25rem, 100svh - 6rem); }
+  .layout[data-aside=true] { flex-direction: row; align-items: flex-start; }
+  .layout[data-aside=true] .content { flex: 1; padding-inline-end: 2.4375rem; }
+  .layout[data-aside=true] > :last-child { flex: 0 0 33.28%; }
   .layout[data-aside=true] .head { justify-content: flex-start; gap: 0; }
   .layout[data-aside=true] .head h1 { flex: 0 0 45.3%; }
 }
